@@ -72,16 +72,20 @@
         input.value = entry?.[input.name] ?? "";
       }
       form.hidden = false;
-      add.setAttribute("aria-expanded", "true");
+      add?.setAttribute("aria-expanded", "true");
       inputs[0].focus();
+    }
+
+    function focusCollection() {
+      (add ?? list.querySelector("button") ?? empty).focus();
     }
 
     function closeForm() {
       form.hidden = true;
-      add.setAttribute("aria-expanded", "false");
+      add?.setAttribute("aria-expanded", "false");
       editingId = null;
       form.reset();
-      add.focus();
+      focusCollection();
     }
 
     function saveEntries() {
@@ -112,7 +116,7 @@
           if (editingId === entry.id) closeForm();
           saveEntries();
           status.textContent = "已移除" + label + "。";
-          add.focus();
+          focusCollection();
         });
         actions.append(edit, remove);
         item.append(renderContent(entry), actions);
@@ -122,7 +126,7 @@
       empty.hidden = entries.length > 0;
     }
 
-    add.addEventListener("click", () => {
+    add?.addEventListener("click", () => {
       if (form.hidden || editingId !== null) openForm(null);
       else closeForm();
     });
@@ -134,6 +138,7 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (!add && editingId === null) return;
       const entry = Object.fromEntries(inputs.map((input) => [input.name, input.value.trim()]));
       if (!entry[fields[0]]) {
         inputs[0].setCustomValidity("请填写" + (kind === "song" ? "歌名" : "随想内容") + "。");
@@ -162,7 +167,7 @@
     });
 
     render();
-    add.hidden = false;
+    if (add) add.hidden = false;
   }
 
   setupCollection({

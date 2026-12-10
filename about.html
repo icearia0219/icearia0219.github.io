@@ -119,7 +119,6 @@
       <section class="about-row" id="thoughts" aria-labelledby="thoughts-title">
         <div class="about-row-title">
           <h2 id="thoughts-title">想法与心得</h2>
-          <button class="text-link local-add" id="add-thought" type="button" aria-expanded="false" aria-controls="thought-form" hidden>写一条随想</button>
         </div>
         <div class="about-row-body">
           <form class="about-form" id="thought-form" hidden>
@@ -130,14 +129,14 @@
               <button class="button about-secondary" id="cancel-thought" type="button">取消</button>
             </div>
           </form>
-          <p class="about-empty" id="thoughts-empty">有想留下的一段话，可以随手记在这里。</p>
+          <p class="about-empty" id="thoughts-empty" tabindex="-1">暂无随想。</p>
           <ul class="about-list" id="thoughts-list" aria-label="随想"></ul>
           <p class="sr-only" id="thoughts-status" role="status"></p>
         </div>
       </section>
 
       <p class="about-storage-note" id="storage-note" role="status" hidden></p>
-      <noscript><p class="about-storage-note">启用 JavaScript 后即可添加歌曲和随想。</p></noscript>
+      <noscript><p class="about-storage-note">启用 JavaScript 后即可使用本地收藏。</p></noscript>
     </div>
   </main>
   <footer class="site-footer">
