@@ -131,19 +131,13 @@ p.profile-secondary { margin-top: .14rem; }
 .track-list a:hover { color: var(--accent); background: var(--accent-fill); }
 .track-name { font-weight: 690; overflow-wrap: anywhere; }
 .track-artist { font-size: .93rem; color: var(--muted); overflow-wrap: anywhere; }
-.local-songs { margin-top: .9rem; }
-.local-songs summary { display: list-item; width: fit-content; padding-block: .2rem; color: var(--muted); cursor: pointer; font-size: .92rem; font-weight: 670; }
-.local-songs summary:hover { color: var(--accent); }
-.local-add { margin-top: .5rem; min-height: 2rem; }
 .about-empty { color: var(--muted); font-size: .96rem; margin-block: .42rem; }
 .about-form { display: grid; gap: .4rem; margin: .64rem 0; }
 .about-form label { font-size: .91rem; font-weight: 650; }
-.about-form :is(input,textarea) {
-  width: 100%; min-height: 2.65rem; border: 1px solid var(--edge); border-radius: .52rem;
+.about-form textarea {
+  width: 100%; min-height: 5.5rem; resize: vertical; border: 1px solid var(--edge); border-radius: .52rem;
   padding: .48rem .66rem; color: var(--text); background: var(--glass-strong); font: inherit;
 }
-.about-form textarea { min-height: 5.5rem; resize: vertical; }
-.about-form label:not(:first-child) { margin-top: .24rem; }
 .about-form-actions, .about-entry-actions { display: flex; flex-wrap: wrap; gap: .55rem .75rem; align-items: center; }
 .about-form-actions { margin-top: .34rem; }
 .about-primary { background: var(--primary); color: #fff; }
@@ -152,11 +146,8 @@ p.profile-secondary { margin-top: .14rem; }
 .about-secondary:hover { background: var(--accent-fill); }
 .about-list, .about-contact-links { margin: 0; padding: 0; list-style: none; }
 .about-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .6rem 1rem; border-bottom: 1px solid var(--rule); padding-block: .65rem; align-items: start; overflow-wrap: anywhere; }
-.about-list h3 { font-size: 1rem; }
-.about-song-artist { color: var(--muted); font-size: .9rem; }
 .about-thought-text { white-space: pre-wrap; }
 .about-entry-actions button { min-height: 2rem; font-size: .88rem; }
-.about-song-link { display: inline-block; font-size: .9rem; padding-block: .16rem; }
 .about-contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
 .about-storage-note { border-top: 1px solid var(--rule); padding-top: .74rem; color: var(--secondary); font-size: .86rem; }
 @media (max-width: 690px) {

@@ -49,6 +49,7 @@
   root.dataset.theme = current;
   save();
   document.addEventListener("DOMContentLoaded", syncControls);
+  document.addEventListener("portfolio:page-mounted", syncControls);
   window.addEventListener("load", syncThemeColor, { once: true });
   document.addEventListener("click", event => {
     const toggle = event.target.closest(".theme-toggle");
