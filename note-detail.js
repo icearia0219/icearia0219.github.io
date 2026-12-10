@@ -1,0 +1,97 @@
+(() => {
+  "use strict";
+
+  const id = new URLSearchParams(window.location.search).get("id");
+  const notes = window.portfolioNotes ?? [];
+  const note = notes.find((entry) => entry.id === id);
+  const heading = document.getElementById("detail-title");
+  const intro = document.getElementById("detail-intro");
+  if (!note) {
+    document.title = "未找到笔记 · 付雨嫣";
+    heading.textContent = "未找到笔记";
+    intro.textContent = "可返回学习笔记，选择要阅读的主题。";
+    intro.hidden = false;
+    return;
+  }
+
+  const article = document.getElementById("detail-article");
+  const toc = document.getElementById("detail-toc");
+
+  function element(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function section(id, title) {
+    const block = element("section", "", "detail-section");
+    block.id = id;
+    block.append(element("h2", title));
+    article.append(block);
+
+    const entry = element("li");
+    const link = element("a", title, "detail-toc-link");
+    link.href = "#" + id;
+    entry.append(link);
+    toc.append(entry);
+    return block;
+  }
+
+  document.title = note.title + " · 付雨嫣";
+  document.querySelector("meta[name=description]").content = note.summary;
+  heading.textContent = note.title;
+  intro.textContent = note.summary;
+  intro.hidden = false;
+  const pills = document.getElementById("detail-pills");
+  pills.append(element("li", note.category), element("li", note.minutes + " 分钟阅读"));
+  pills.hidden = false;
+
+  for (const [index, item] of note.sections.entries()) {
+    const block = section("part-" + (index + 1), item.title);
+    block.append(...item.paragraphs.map((paragraph) => element("p", paragraph)));
+  }
+
+  const sources = (note.sources ?? []).flatMap((source) => {
+    try {
+      const url = new URL(source.url);
+      return ["http:", "https:"].includes(url.protocol) ? [{ label: source.label, url: url.href }] : [];
+    } catch {
+      return [];
+    }
+  });
+  if (sources.length) {
+    const list = element("ul", "", "detail-links");
+    for (const source of sources) {
+      const row = element("li");
+      const link = element("a", source.label, "text-link");
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      row.append(link);
+      list.append(row);
+    }
+    section("sources", "参考资料").append(list);
+  }
+
+  const others = notes.filter((entry) => entry.id !== note.id);
+  const related = [
+    ...others.filter((entry) => entry.category === note.category),
+    ...others.filter((entry) => entry.category !== note.category),
+  ].slice(0, 3);
+  if (related.length) {
+    const list = element("ul", "", "detail-links detail-related");
+    for (const entry of related) {
+      const row = element("li");
+      const link = element("a", entry.title, "text-link");
+      link.href = "note.html?id=" + encodeURIComponent(entry.id);
+      row.append(link, element("p", entry.summary));
+      list.append(row);
+    }
+    section("related", "继续阅读").append(list);
+  }
+  document.getElementById("detail-layout").hidden = false;
+  if (window.location.hash) {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }
+})();

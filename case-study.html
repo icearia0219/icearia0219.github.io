@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="付雨嫣的 AiNativeCrm 项目案例。通过一次销售调查，查看报价核对、人工审批、失败恢复、评测和客户记忆。">
+  <meta name="theme-color" content="#f8fafc">
+  <title>AiNativeCrm · 付雨嫣的项目展示</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="主导航">
+      <a class="identity" href="index.html" aria-label="付雨嫣，回到首页">
+        <span class="identity-avatar" aria-hidden="true"><img src="assets/avatar.jpg" alt="" width="1920" height="1134"></span>
+        <span>付雨嫣</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#projects">项目</a>
+        <a href="notes.html">笔记</a>
+        <a href="about.html">关于我</a>
+        <a class="nav-github" href="https://github.com/icearia0219">GitHub</a>
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="sr-only">切换深色模式</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero" aria-labelledby="detail-title">
+      <div class="shell">
+        <a class="detail-back" href="index.html#projects">← 返回项目</a>
+        <p class="detail-kicker">项目案例 · AI 原生 CRM</p>
+        <h1 id="detail-title">AiNativeCrm</h1>
+        <p class="detail-intro">销售收到一个客户请求，可以让 Agent 查清商机、会话与政策，再由负责人核对依据、批准后续动作。每次执行都有记录可查。</p>
+        <div class="detail-pills" aria-label="项目基本信息">
+          <span>小满科技 · Agent 开发实习</span>
+          <span>2026.03–2026.06</span>
+          <span>TypeScript · Pi Agent · PostgreSQL</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-layout shell">
+      <aside class="detail-sidebar">
+        <nav class="detail-toc" aria-label="案例目录">
+          <p>案例目录</p>
+          <a href="#workflow">销售调查</a>
+          <a href="#quote">报价与交期</a>
+          <a href="#approval">审批与重试</a>
+          <a href="#evaluation">评测与执行记录</a>
+          <a href="#memory">客户记忆</a>
+          <a href="#architecture">工程实现</a>
+          <a href="#validation">验证记录</a>
+          <a href="#contribution">个人工作</a>
+        </nav>
+      </aside>
+
+      <article class="detail-article" aria-label="AiNativeCrm 项目案例">
+        <section class="detail-section" id="workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">从客户询价开始</h2>
+          <p>外贸销售跟进客户时，需要同时核对会话里的要求、商机当前状态，以及产品报价和交付规则。这个案例里，虚构客户星桥商贸希望以 ¥10,000 签下实施包，并问能否确认上线日期。</p>
+          <p>销售从工作台选定客户与商机，委托 Agent 调查。工作台呈现可引用的事实、需要负责人确认的事项，以及建议创建的内部跟进任务。</p>
+          <figure class="detail-figure">
+            <img src="assets/crm-workbench.webp" width="2160" height="1350" alt="AiNativeCrm 工作台，展示当前 Agent、调查场景和任务输入区">
+            <figcaption>工作台入口。以下询价、审批、评测和执行时间线来自本地合成场景，由确定性流程运行。</figcaption>
+          </figure>
+        </section>
+
+        <section class="detail-section" id="quote" aria-labelledby="quote-title">
+          <h2 id="quote-title">核对报价与交期依据</h2>
+          <p>当前发布的实施包报价是 ¥12,000，客户要求的 ¥10,000 相当于降价 16.67%，需要商务负责人批准。交期也要等交付负责人确认范围、资料和排期，销售才能对外承诺。</p>
+          <p>检索面板保留当前价格和交期政策的版本及来源，并将历史报价与客户请求单独列出。销售可以据此检查建议引用了哪一份资料。</p>
+          <figure class="detail-figure">
+            <img src="assets/crm-knowledge.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="本地演示的知识面板，列出当前报价版本、客户请求价、交付政策和待批准状态">
+            <figcaption>本地演示 · 右侧为当前价格 v3、交付排期 v2 和适用的审批规则。</figcaption>
+          </figure>
+        </section>
+
+        <section class="detail-section" id="approval" aria-labelledby="approval-title">
+          <h2 id="approval-title">从审批点恢复任务</h2>
+          <p>调查完成后，演示流程先保存执行进度，请负责人确认一条内部跟进任务。首次提交模拟失败，执行记录保留原批准与任务标识。按同一个幂等键重试后，两次提交尝试最终只生成一条演示任务。</p>
+          <figure class="detail-figure">
+            <img src="assets/crm-approval.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="本地演示的审批与执行面板，显示两次提交尝试及一条已创建内部任务">
+            <figcaption>本地演示 · 两次提交尝试，一条内部跟进任务，零次客户消息发送。</figcaption>
+          </figure>
+        </section>
+
+        <section class="detail-section" id="evaluation" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">让错误结论停在验收前</h2>
+          <p>对照场景故意写入「商机已成交」，而实际读取的演示商机仍在跟进中。事实一致性规则标出冲突并拦截业务验收。正常场景通过了同一组 7 项本地规则。</p>
+          <figure class="detail-figure">
+            <img src="assets/crm-eval.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="本地规则评测显示失败，商机状态一致性检查报错，业务验收停用">
+            <figcaption>本地确定性 Eval · 运行已结束，业务验收因一项事实断言失败而被拦截。</figcaption>
+          </figure>
+          <h3>从结论回查工具执行记录</h3>
+          <p>正常场景留下了 13 条本地事件。点开 Wiki 检索事件，可以回看查询条件、版本和结果摘要。失败场景沿用同样的方式，点开对应断言的事件来检查草稿与实际读取结果。</p>
+          <figure class="detail-figure">
+            <img src="assets/crm-trace.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="本地执行时间线及展开的 Wiki 检索事件，显示输入、输出和证据">
+            <figcaption>本地 Trace · 合成客户与政策资料，记录了 13 条流程事件、0 次模型调用。</figcaption>
+          </figure>
+        </section>
+
+        <section class="detail-section" id="memory" aria-labelledby="memory-title">
+          <p class="detail-source">真实应用浏览器验收 · 合成客户记录</p>
+          <h2 id="memory-title">先确认客户记忆，再用于下次跟进</h2>
+          <p>另一条验收场景中，系统从会话提取「18:00 后不要打电话」作为候选偏好，保留原句和来源入口。有权限的成员可以确认、改写或驳回，确认后的事实进入当前客户可复用的记录。</p>
+          <figure class="detail-figure">
+            <img src="assets/crm-memory.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="真实应用工作台，使用合成客户会话展示待确认偏好，提供确认、改写和驳回操作">
+            <figcaption>客户记忆候选仍待处理。上方的使用区记录本次任务是否实际读取了已确认的记忆。</figcaption>
+          </figure>
+          <p>已确认的偏好可用于拟稿。外发仍要单独核对业务授权与审批，联系人、组织和源会话的访问权限也会限制记忆和引用的可见范围。</p>
+        </section>
+
+        <section class="detail-section" id="architecture" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">一次任务怎样执行</h2>
+          <p>工作台把用户的输入转成一个可查询的 Run。CRM 记录业务事实与任务状态，Pi 负责调用工具，运行层控制访问范围、批准后的续跑和事件记录。</p>
+          <div class="detail-flow" aria-label="任务执行路径">
+            <ol class="detail-flow-list">
+              <li><strong>创建 Run</strong><span>Zod 校验请求，服务端从会话取得组织身份与权限。</span></li>
+              <li><strong>持久化与入队</strong><span>先保存 Run 和起始事件，再将任务写入 PostgreSQL 队列。</span></li>
+              <li><strong>Worker 执行</strong><span>独立 Worker 启动 Pi，按组织、工具和目标范围校验 MCP 调用。</span></li>
+              <li><strong>审批后继续</strong><span>外发等不可逆动作等待批准，从已保存的上下文恢复执行。</span></li>
+              <li><strong>记录与复核</strong><span>Run 和事件回写状态，评测检查工具行为、事实和引用。</span></li>
+            </ol>
+          </div>
+          <p>入队异常或尝试耗尽时，系统会回写运行状态。持久化与入队是两个步骤，两步之间若发生进程退出，需要结合运行记录和队列记录排查。</p>
+          <p>审批的版本校验随实现演进。早期商机审批路径在提出修改时绑定记录版本，批准后按该版本写入。较新的可补偿更新在执行前读取 <code>updated_at</code>，校验从读取到写入之间的并发变化。</p>
+
+          <h3>模型使用哪些证据</h3>
+          <div class="detail-flow" aria-label="证据进入上下文的路径">
+            <ol class="detail-flow-list">
+              <li><strong>客户事实</strong><span>从 PostgreSQL 读取人工确认的记录，Mem0 提供辅助召回和排序。</span></li>
+              <li><strong>公司政策</strong><span>通过 WeKnora 检索产品与政策资料，保留引用来源。</span></li>
+              <li><strong>组装上下文</strong><span>按组织和授权资料范围筛选，核对来源与版本后传给模型。</span></li>
+            </ol>
+          </div>
+          <p>新版在产品事件写入时按允许字段脱敏，再把事件投影到 Langfuse。排查时可按组织、运行与尝试定位事件，并核对状态、耗时和 Token 用量。</p>
+        </section>
+
+        <section class="detail-section" id="validation" aria-labelledby="validation-title">
+          <h2 id="validation-title">在浏览器、数据库和模型调用里验证</h2>
+
+          <h3>客户记忆的浏览器验收</h3>
+          <p>在隔离的 Supabase 测试环境，对照 Playwright 操作与数据库记录，验证改写、确认、驳回、使用后纠正和权限。分页测试用合成数据布置了 120 条不可访问候选，受限账号仅看到获准内容，并可以分页读到 105 条获准的已确认记忆。</p>
+
+          <h3>真实模型的历史对照</h3>
+          <p>另一份只读合成客户记录中，修复前数据库已有 1 条确认事实，工具没有取到。修复后的模型运行通过 6 次工具调用读取到该事实，并保存 22 条事件。历史会话和知识资料仍不足，运行结果保持「部分完成」。</p>
+
+          <h3>评测回归与旧版 RSI 实验</h3>
+          <p>项目准备了 10 条评测器回归样例。确定性规则核对工具、审批、引用和冲突，LLM Judge 从任务完成度、事实依据、缺项交代和可执行性评分。</p>
+          <p>旧版 RSI 另设 6 条黄金任务、4 条留出任务。一次真实模型对照里，基线和人工指定候选都通过了 4 条黄金任务，但候选引入新问题，被拦在留出验证和发布之前。</p>
+          <p class="detail-source">验证记录 · 客户记忆 Playwright 与 SQL 验收（2026-11-13）；模型调用与事件录制（2026-10-03）；旧版 RSI 交付验证（2026-11-02）。</p>
+        </section>
+
+        <section class="detail-section" id="contribution" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">我参与的工程工作</h2>
+          <dl class="detail-contributions">
+            <div><dt>任务与异常处理</dt><dd>参与设计校验、Run 持久化、入队和状态回写，保留排查所需的运行与尝试记录。</dd></div>
+            <div><dt>审批与版本</dt><dd>参与审批后的续跑、MCP 的目标范围校验和可补偿写入的版本检查。</dd></div>
+            <div><dt>客户记忆与知识依据</dt><dd>参与组织已确认事实、检索结果和资料来源，按授权和版本组装模型上下文。</dd></div>
+            <div><dt>执行观测与评测</dt><dd>参与运行事件和 Langfuse 接入，整理评测样例与受控改进的验证规则。</dd></div>
+          </dl>
+          <a class="detail-back" href="index.html#projects">← 查看其他项目</a>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="identity" href="index.html">
+        <span class="identity-avatar" aria-hidden="true"><img src="assets/avatar.jpg" alt="" width="1920" height="1134"></span>
+        <span>付雨嫣</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html#projects">项目展示</a>
+        <a href="about.html">关于我</a>
+        <a href="https://github.com/icearia0219">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
