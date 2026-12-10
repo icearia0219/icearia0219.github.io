@@ -6,7 +6,6 @@ window.portfolioProjects = [
     summary: "把客户会话、商机和政策资料串成一次调查，让销售核对依据、生成跟进建议，并在审批后继续执行。",
     image: "assets/crm-approval.webp",
     alt: "CRM 本地演示中的审批续跑和重试结果，记录两次提交尝试与一个已创建任务",
-    imageNote: "本地演示 · 合成数据",
     tags: ["TypeScript", "Pi Agent", "PostgreSQL"],
     sections: [
       { title: "业务问题", paragraphs: ["外贸销售准备跟进时，要在会话、商机和公司资料之间反复核对。工作台把资料调查、建议生成、修改提案和审批续跑组织成可追踪的任务。"] },
