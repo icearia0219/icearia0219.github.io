@@ -27,9 +27,9 @@
   transition: background-color .2s, color .2s;
 }
 .about-tabs a:is(:hover, :focus-visible),
+body:has(:is(#profile, #contact):target) .about-tabs [href="#profile"],
 body:has(#tracks:target) .about-tabs [href="#tracks"],
-body:has(#thoughts:target) .about-tabs [href="#thoughts"],
-body:has(#contact:target) .about-tabs [href="#contact"] {
+body:has(#thoughts:target) .about-tabs [href="#thoughts"] {
   color: var(--text);
   background: var(--nav-highlight);
 }
@@ -107,6 +107,18 @@ body:has(#contact:target) .about-tabs [href="#contact"] {
 .about-row-title h2 { font-size: clamp(1.55rem, 2.7vw, 2.35rem); line-height: 1.24; letter-spacing: -.05em; }
 .about-row-title p { margin-top: .46rem; color: var(--muted); font-size: .95rem; }
 .about-row-body { min-width: 0; }
+.profile-list { margin: 0; }
+.profile-list > div {
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .45rem 1.1rem;
+  border-bottom: 1px solid var(--rule); padding: .74rem 0; align-items: baseline;
+}
+.profile-list > div:first-child { padding-top: .14rem; }
+.profile-list > div:last-child { border-bottom: 0; padding-bottom: .15rem; }
+.profile-list dt { color: var(--secondary); font-size: .93rem; font-weight: 620; }
+.profile-list dd { margin: 0; overflow-wrap: anywhere; }
+.profile-secondary { color: var(--muted); font-size: .9rem; }
+span.profile-secondary { display: inline-block; margin-inline-start: .62em; }
+p.profile-secondary { margin-top: .14rem; }
 .track-list { margin: 0; padding: 0; list-style: none; counter-reset: tracks; }
 .track-list > li { border-bottom: 1px solid var(--rule); counter-increment: tracks; }
 .track-list > li:first-child { border-top: 1px solid var(--rule); }
@@ -156,6 +168,8 @@ body:has(#contact:target) .about-tabs [href="#contact"] {
   .record-art { width: min(100%,28rem); }
   .about-row { grid-template-columns: 1fr; gap: .72rem; padding-block: 1.45rem; }
   .about-row-title p { margin-top: .28rem; }
+  .profile-list > div { grid-template-columns: 4.25rem minmax(0, 1fr); gap: .45rem .65rem; }
+  span.profile-secondary { display: block; margin-inline-start: 0; }
   .track-list a { grid-template-columns: 1.6rem 1fr; gap: .17rem .5rem; padding: .51rem .1rem; }
   .track-artist { grid-column: 2; }
   .about-list li { grid-template-columns: 1fr; }
