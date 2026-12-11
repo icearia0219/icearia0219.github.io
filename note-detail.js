@@ -44,7 +44,10 @@
   intro.textContent = note.summary;
   intro.hidden = false;
   const pills = document.getElementById("detail-pills");
-  pills.append(element("li", note.category), element("li", note.minutes + " 分钟阅读"));
+  const views = element("li", "", "note-views");
+  views.dataset.noteViews = note.id;
+  views.hidden = true;
+  pills.append(element("li", note.category), element("li", note.minutes + " 分钟阅读", "detail-reading-time"), views);
   pills.hidden = false;
 
   for (const [index, item] of note.sections.entries()) {

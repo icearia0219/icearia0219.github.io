@@ -1,0 +1,14 @@
+{
+  "name": "icearia-blog-stats",
+  "private": true,
+  "scripts": {
+    "test": "node --test stats.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "esbuild": "^0.27.0"
+  }
+}

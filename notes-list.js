@@ -41,7 +41,10 @@
     const text = element("span", "note-text");
     text.append(element("span", "note-name", note.title), element("span", "note-summary", note.summary));
     const meta = element("span", "note-meta");
-    meta.append(element("span", "note-category", note.category), element("span", "note-duration", note.minutes + " 分钟"));
+    const views = element("span", "note-views");
+    views.dataset.noteViews = note.id;
+    views.hidden = true;
+    meta.append(element("span", "note-category", note.category), element("span", "note-duration", note.minutes + " 分钟"), views);
     link.append(text, meta);
     row.append(link);
     return row;
@@ -59,6 +62,7 @@
     noteList.replaceChildren(...matches.map(noteRow));
     empty.hidden = matches.length > 0;
     notesStatus.textContent = matches.length ? "找到 " + matches.length + " 篇笔记" : "没有匹配的笔记";
+    document.dispatchEvent(new Event("portfolio:note-list-rendered"));
   }
 
   search.addEventListener("input", renderNotes);

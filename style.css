@@ -241,9 +241,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .note-link:is(:hover,:focus-visible) .note-name { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2rem; }
 .note-name { display: block; font: 660 clamp(1.05rem, 1.65vw, 1.28rem)/1.4 var(--font-editorial); }
 .note-summary { display: block; color: var(--muted); font-size: .94rem; margin-top: .38rem; }
-.note-meta { display: inline-flex; align-items: center; gap: 1rem; color: var(--secondary); font-size: .84rem; white-space: nowrap; }
+.note-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1rem; color: var(--secondary); font-size: .84rem; white-space: nowrap; }
 .note-category { border-radius: .36rem; padding: .2rem .52rem; color: var(--accent-strong); background: var(--accent-fill); font-weight: 640; }
-.note-duration { font-variant-numeric: tabular-nums; }
+.note-duration, .note-views, .site-stats { font-variant-numeric: tabular-nums; }
 .notes-empty { padding-block: 1rem; }
 .notes-empty button { margin-top: .38rem; }
 
@@ -251,6 +251,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
 .footer-links { gap: 1.3rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
 .footer-links a:hover { color: var(--accent); }
+.site-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.15rem; margin-block-start: .85rem; color: var(--muted); font-size: .83rem; }
+.site-stats-online { display: inline-flex; align-items: center; gap: .38rem; }
+.site-stats-online::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); }
 .noscript { padding-block: 1rem; }
 
 .detail-hero {
@@ -263,7 +266,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-hero.notes-hero { padding-block: calc(var(--header-size) + clamp(2rem,4vw,3.35rem)) clamp(1.65rem,3.5vw,2.7rem); }
 .notes-hero h1 { font-size: clamp(2.15rem,4.9vw,3.55rem); }
 .note-detail-page .detail-hero h1 { font-size: clamp(1.95rem,4.1vw,3.45rem); }
-.note-detail-page .detail-pills li:last-child { border-color: transparent; background: transparent; color: var(--secondary); }
+.note-detail-page .detail-pills :is(.detail-reading-time,.note-views) { border-color: transparent; background: transparent; color: var(--secondary); }
 .detail-intro { max-width: 50rem; color: var(--muted); font-size: clamp(1rem, 1.85vw, 1.2rem); margin-top: .94rem; line-height: 1.7; }
 .detail-pills { display: flex; flex-wrap: wrap; gap: .42rem; margin: .92rem 0 0; padding: 0; list-style: none; }
 .detail-pills > :is(li,span,a) { border: 1px solid var(--edge); border-radius: .48rem; padding: .22rem .52rem; background: var(--glass); color: var(--accent-strong); font-weight: 640; font-size: .86rem; }
