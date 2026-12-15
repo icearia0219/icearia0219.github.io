@@ -309,6 +309,29 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-related li + li, .detail-links li + li { margin-top: .35rem; }
 .detail-article p a { text-decoration: underline; text-underline-offset: .22rem; color: var(--accent); }
 .detail-article > p:first-child { margin: 0; }
+.note-table { width: 100%; margin-top: 1.3rem; border-collapse: collapse; font-size: .96rem; line-height: 1.65; }
+.note-table caption { margin-bottom: .65rem; text-align: left; font-weight: 700; }
+.note-table :is(th,td) { padding: .75rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.note-table thead { background: var(--sheet); color: var(--accent-strong); }
+.note-table tr > :nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note-table tbody th { width: 39%; font-weight: 570; }
+.note-table td { color: var(--muted); }
+.note-pricing { margin-top: 1.35rem; padding: 1.1rem 1.3rem; background: var(--sheet); border-left: 3px solid var(--accent); }
+.note-pricing label { font-size: .95rem; color: var(--muted); }
+.note-pricing output { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .35rem; font-variant-numeric: tabular-nums; }
+.note-pricing strong { font-size: clamp(1rem, 2.1vw, 1.4rem); }
+.note-pricing output span { color: var(--accent-strong); }
+.note-pricing input { display: block; width: 100%; margin: .3rem 0; height: 2.4rem; accent-color: var(--accent); cursor: pointer; }
+.note-presets { display: flex; flex-wrap: wrap; gap: .45rem; }
+.note-presets button { flex: 1 0 auto; max-width: 6.5rem; min-height: 2.5rem; padding: .25rem .45rem; border: 1px solid var(--edge); background: var(--surface); font-size: .92rem; color: var(--accent-strong); border-radius: .45rem; }
+.note-presets button:hover { border-color: var(--accent); }
+@media (max-width: 600px) {
+  .note-table { font-size: .86rem; }
+  .note-table :is(th,td) { padding: .55rem .3rem; }
+  .note-pricing { padding: .85rem .7rem; }
+  .note-presets { gap: .28rem; }
+  .note-presets button { font-size: .86rem; padding-inline: .25rem; }
+}
 
 @media (max-width: 950px) {
   .shell { width: calc(100% - 64px); }

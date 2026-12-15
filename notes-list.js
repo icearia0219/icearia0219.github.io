@@ -29,7 +29,10 @@
   }
 
   function searchMatches(note, terms) {
-    const sections = note.sections.flatMap(section => [section.title, ...section.paragraphs]);
+    const sections = note.sections.flatMap(section => [
+      section.title, ...section.paragraphs, section.figure?.caption,
+      section.table?.caption, ...(section.table?.columns ?? []), ...(section.table?.rows.flat() ?? []),
+    ]);
     const searchable = [note.title, note.summary, note.category, ...sections].join(" ").toLowerCase();
     return terms.every(term => searchable.includes(term));
   }
