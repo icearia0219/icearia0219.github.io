@@ -2,6 +2,81 @@
   "use strict";
 
   const details = {
+    quoteflow: {
+      sections: [
+        {
+          id: "inquiry",
+          title: "一条询价，两行明细",
+          paragraphs: [
+            "「牛皮纸袋 500 个，小号白色礼品盒 100 个，合计多少钱？」销售在会话里就能看到每一行商品对应的原话。纸袋每个 2 元，礼盒每个 5.20 元，两项加起来是 1,520 元。",
+            "如果客户还想比较买 200 个礼盒的价格，工作台会保留两套方案。纸袋都按 500 个算，礼盒达到下一档单价 4.50 元，第二套合计 1,900 元。销售选中一套，核对后再建报价。",
+          ],
+          image: {
+            src: "assets/quoteflow-inquiry.png", width: 1360, height: 900,
+            alt: "会话右侧分列纸袋 1,000 元和礼盒 520 元，下方的回复建议仅内部可见",
+            caption: "本地微信模拟。本文截图来自不同版本的演示工作区，客户、消息和订单均为虚构数据。点击截图可查看原图。",
+          },
+        },
+        {
+          id: "history",
+          title: "「价格还是按昨天的算」",
+          paragraphs: [
+            "另一笔询价里，客户把纸袋改成 3,700 个，取消礼盒，要求沿用昨天的价格，还说「这周不用催我，下周三我联系你」。这句话同时影响商品、单价和下一次联系的时间。",
+            "这条模拟消息发于 12 月 15 日。系统没查到 12 月 14 日已发给该客户或已成交的同款报价，便把按目录价算出的 7,400 元留给销售参考。给客户的建议回复只确认数量和取消项，说明还要核对单价，并约好等客户联系。",
+          ],
+          image: {
+            src: "assets/quoteflow-history.png", width: 1360, height: 900,
+            alt: "纸袋报价标为待核价，内部暂估 7,400 元，建议回复中没有金额，跟进改为 12 月 23 日等客户联系",
+            caption: "右栏列出查价日期和可供复核的其他报价。下方的建议回复写着「昨天的单价我再核对一下」。",
+          },
+        },
+        {
+          id: "draft",
+          title: "留住手写内容，拦下旧价格",
+          paragraphs: [
+            "在网页会话里，销售已经写好了「100 个，合计 520 元」，还补了一句可以发实物图。客户突然把数量改到 200 个。这时右侧核价更新为 900 元，原稿仍在输入框里，方便销售保留自己补写的内容。",
+            "发送时，服务端会重新核对最新来信、接待人、计价依据和草稿正文。即使另一个窗口还显示着旧的发送按钮，旧稿也无法通过核对。销售更新文案并再次确认后才能发出。",
+          ],
+          image: {
+            src: "assets/quoteflow-draft.png", width: 1360, height: 900,
+            alt: "客户追加消息改为 200 个，工作台显示 900 元的新建议，并保留 520 元的个人旧稿，发送按钮已停用",
+            caption: "同一会话中的两版金额可以直接对照。个人草稿与内部建议都不会出现在访客的聊天记录里。",
+          },
+        },
+        {
+          id: "orders",
+          title: "从报价跟到尾款",
+          paragraphs: [
+            "看板上有一张 2,440 元的报价单 QT-1026。这个金额表示报给客户的价格。以演示区的定金发货流程为例，客户确认后，销售把它转为订单，接下来要分别看库存、已收款和发货状态。",
+          ],
+          image: {
+            width: 1360, height: 900,
+            caption: "看板按报价进度安排跟进。右侧第二张卡片是 QT-1026，实际到账金额在订单和应收记录中查看。",
+          },
+          flow: {
+            steps: [
+              ["转单预占", "锁定报价版本和明细，预占商品。重复提交同一份报价不会再创建订单。"],
+              ["核实定金", "销售核实并登记 732 元定金后可以发货。整单发货时扣减在库数量，释放预占。"],
+              ["结清余款", "发货后仍有 1,708 元待收。登记尾款后，应收余额归零，订单完成。"],
+            ],
+            caption: "这组金额来自本地演示。收款和发货由人工核实并登记，演示未连接银行或物流系统。",
+          },
+        },
+        {
+          id: "engineering",
+          title: "工程实现与开发笔记",
+          paragraphs: [
+            "React 和 TypeScript 实现会话、报价编辑器和看板。Go 服务根据商品目录、数量档位和历史报价核价。启用模型辅助时，模型可以提出商品和数量，服务端再对照原话检查。遇到「两到三百个」这样的范围，工作台会先追问具体数量。",
+            "Windows 桌面版由 Electron 启动本机 Go 服务。开发中既要处理客户临时改口，也要考虑多个窗口同时读写的情况。下面三篇笔记记录了怎样复现问题、修改处理逻辑和验证结果。",
+          ],
+          links: [
+            { label: "少买 50 个纸袋，为什么反而多花了 80 元？", url: "note.html?id=quoteflow-quantity" },
+            { label: "客户改了数量，旧窗口还能发出原报价吗？", url: "note.html?id=quoteflow-stale-draft" },
+            { label: "Windows 上，只读轮询为什么会影响保存？", url: "note.html?id=quoteflow-snapshot" },
+          ],
+        },
+      ],
+    },
     welllog: {
       sections: [
         {
@@ -11,7 +86,10 @@
             "复核人员要比较同一口井不同测次上的同一条曲线。整段曲线很长，浏览时的抽样可能跳过局部尖峰。报告需要把异常落到具体深度，再附上可以回读、复算的证据。",
             "例如，复核人员要定位两次测量之间的局部偏差。系统给出异常区间，Agent 根据区间选择证据页或附近片段，再组织核验报告。遇到缺参、单位不一致或深度网格不可比等情况，流程先补齐条件或说明无法直接比较。",
           ],
-          image: "合成验证图。异常沿深度定位。样例对比的是完整证据文件和首轮工具结果的字节大小。",
+          image: {
+            width: 1440, height: 900,
+            caption: "合成验证图。异常沿深度定位。样例对比的是完整证据文件和首轮工具结果的字节大小。",
+          },
         },
         {
           id: "implementation",
@@ -197,17 +275,18 @@
     return list;
   }
 
-  function imageFigure(caption) {
+  function imageFigure({ src = project.image, alt = project.alt, width, height, caption }, eager) {
     const figure = element("figure", "", "detail-figure");
-    const original = link({ label: "", url: project.image }, "detail-image-link");
-    original.setAttribute("aria-label", "查看图表原图");
+    const original = link({ label: "", url: src }, "detail-image-link");
+    original.setAttribute("aria-label", "查看原图 · " + alt);
     original.target = "_blank";
     original.rel = "noopener noreferrer";
     const image = element("img");
-    image.src = project.image;
-    image.alt = project.alt;
-    image.width = 1440;
-    image.height = 900;
+    image.loading = eager ? "eager" : "lazy";
+    image.src = src;
+    image.alt = alt;
+    image.width = width;
+    image.height = height;
     image.decoding = "async";
     original.append(image);
     figure.append(original, element("figcaption", caption));
@@ -244,7 +323,7 @@
     for (const paragraph of section.paragraphs ?? []) {
       block.append(element("p", paragraph));
     }
-    if (section.image) block.append(imageFigure(section.image));
+    if (section.image) block.append(imageFigure(section.image, section === detail.sections[0]));
     if (section.flow) block.append(flowFigure(section.flow));
     if (section.cases) block.append(descriptionList(section.cases, "detail-cases"));
     if (section.fixes) {

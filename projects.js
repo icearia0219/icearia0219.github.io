@@ -1,6 +1,7 @@
 window.portfolioProjects = [
   {
     id: "ai-native-crm",
+    featured: true,
     type: "外贸销售 · CRM Agent",
     title: "AiNativeCrm",
     summary: "把客户会话、商机和政策资料串成一次调查，让销售核对依据、生成跟进建议，并在审批后继续执行。",
@@ -13,6 +14,16 @@ window.portfolioProjects = [
       { title: "演示与验证", paragraphs: ["项目展示包含一次报价调查的本地流程演示，展示来源核对、人工审批、两次提交尝试下只创建一个任务，以及错误事实拦截。客户记忆的两个界面来自真实应用的浏览器验收，使用合成记录。"] }
     ],
     links: [{ label: "打开图文案例", url: "case-study.html" }]
+  },
+  {
+    id: "quoteflow",
+    featured: true,
+    type: "智能报价 · 销售跟单",
+    title: "QuoteFlow",
+    summary: "客户在聊天里改了数量，又想沿用昨天的价格。销售可以对照原话核价，确认回复，把成交的报价转成订单，一直跟到尾款收齐。",
+    image: "assets/quoteflow-board.png",
+    alt: "QuoteFlow 商机看板按草稿、待审核、已审核和已报价排列演示报价，标出金额与跟进日期",
+    tags: ["Go", "React", "TypeScript", "Electron"]
   },
   {
     id: "xingyuan",

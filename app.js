@@ -48,12 +48,14 @@
 
   const highlights = {
     "ai-native-crm": "报价复核 · 人工审批 · 任务重试",
+    "quoteflow": "阶梯定价 · 旧稿拦截 · 订单履约",
     "welllog": "100,001 点合成曲线验证",
     "weknora": "20 个合并 PR · 简历记录",
     "xingyuan": "经营 Skill · 既有 CLI · 回归评测"
   };
 
-  function projectCard(project, featured) {
+  function projectCard(project) {
+    const featured = project.featured;
     const article = element("article", featured ? "project-card featured-project" : "project-card");
     const link = element("a", "project-card-link");
     link.href = projectHref(project.id);
@@ -77,8 +79,11 @@
   }
 
   const grid = element("div", "project-grid");
-  for (const project of projects.slice(1)) grid.append(projectCard(project, false));
-  projectList.append(projectCard(projects[0], true), grid);
+  for (const project of projects) {
+    const container = project.featured ? projectList : grid;
+    container.append(projectCard(project));
+  }
+  if (grid.childElementCount) projectList.append(grid);
 
   function openPreviousLink() {
     if (location.hash === "#notes") {

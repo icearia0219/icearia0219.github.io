@@ -188,7 +188,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .tags li { border: 1px solid var(--rule); border-radius: .45rem; padding: .2rem .52rem; color: var(--muted); font-size: .82rem; }
 .project-action { padding-top: .2rem; margin-top: auto; color: var(--accent); font-size: .92rem; font-weight: 730; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .23rem; transition: text-decoration-color .2s; }
 .project-card-link:focus-visible .project-action { text-decoration-color: currentColor; }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 2.7vw, 2.2rem); margin-top: clamp(1.55rem, 3vw, 2.4rem); }
+#project-list > * + * { margin-top: clamp(1.55rem, 3vw, 2.4rem); }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 2.7vw, 2.2rem); }
 .project-media { position: relative; aspect-ratio: 1.69; overflow: hidden; background: var(--sheet); border-bottom: 1px solid var(--edge); }
 .project-media > :is(img, .project-graphic) { transition: transform .38s ease-out; }
 .project-media img { display: block; width: 100%; height: 100%; object-fit: cover; }

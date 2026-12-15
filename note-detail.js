@@ -48,6 +48,13 @@
   views.dataset.noteViews = note.id;
   views.hidden = true;
   pills.append(element("li", note.category), element("li", note.minutes + " 分钟阅读", "detail-reading-time"), views);
+  if (note.project) {
+    const item = element("li");
+    const project = element("a", "查看项目案例 →", "text-link");
+    project.href = "project.html?id=" + encodeURIComponent(note.project);
+    item.append(project);
+    pills.append(item);
+  }
   pills.hidden = false;
 
   for (const [index, item] of note.sections.entries()) {
@@ -78,10 +85,11 @@
   }
 
   const others = notes.filter((entry) => entry.id !== note.id);
-  const related = [
-    ...others.filter((entry) => entry.category === note.category),
-    ...others.filter((entry) => entry.category !== note.category),
-  ].slice(0, 3);
+  function relevance(entry) {
+    if (note.project && entry.project === note.project) return 2;
+    return entry.category === note.category ? 1 : 0;
+  }
+  const related = others.sort((a, b) => relevance(b) - relevance(a)).slice(0, 3);
   if (related.length) {
     const list = element("ul", "", "detail-links detail-related");
     for (const entry of related) {
