@@ -316,6 +316,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .note-table tr > :nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .note-table tbody th { width: 39%; font-weight: 570; }
 .note-table td { color: var(--muted); }
+.note-detail-page .detail-section { overflow-wrap: anywhere; }
+.note-detail-page .detail-section strong { color: var(--text); }
+.note-detail-page .detail-callout { margin-inline: 0; line-height: 1.8; }
+.note-detail-page .detail-figure { max-width: 42rem; margin-inline: 0; }
+.note-code, .note-scroll { overflow-x: auto; max-width: 100%; margin: 1.1rem 0; }
+.note-code { padding: 1rem 1.1rem; border: 1px solid var(--rule); border-radius: .65rem; background: var(--sheet); line-height: 1.65; tab-size: 2; }
+.note-code code { font-size: .9rem; background: transparent; color: var(--text); padding: 0; }
+.note-scroll .note-table { margin-top: 0; min-width: 27rem; }
+.note-scroll .note-table tbody th { width: auto; }
+.note-scroll .note-table tr > :nth-child(2) { white-space: normal; }
+.note-steps, .note-series { line-height: 1.8; color: var(--muted); padding-inline-start: 1.4rem; }
+.note-steps li + li, .note-series li + li { margin-top: .5rem; }
+.note-series [aria-current] { font-weight: 650; color: var(--text); }
+.note-series a, .note-steps a { color: var(--accent); text-decoration: underline; text-underline-offset: .2rem; }
 .note-pricing { margin-top: 1.35rem; padding: 1.1rem 1.3rem; background: var(--sheet); border-left: 3px solid var(--accent); }
 .note-pricing label { font-size: .95rem; color: var(--muted); }
 .note-pricing output { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .35rem; font-variant-numeric: tabular-nums; }

@@ -67,9 +67,11 @@
           title: "工程实现与开发笔记",
           paragraphs: [
             "React 和 TypeScript 实现会话、报价编辑器和看板。Go 服务根据商品目录、数量档位和历史报价核价。启用模型辅助时，模型可以提出商品和数量，服务端再对照原话检查。遇到「两到三百个」这样的范围，工作台会先追问具体数量。",
-            "Windows 桌面版由 Electron 启动本机 Go 服务。开发中既要处理客户临时改口，也要考虑多个窗口同时读写的情况。下面三篇笔记记录了怎样复现问题、修改处理逻辑和验证结果。",
+            "Windows 桌面版由 Electron 启动本机 Go 服务。实战系列从一笔包装订单开始，介绍报价、工具调用、历史查价、评测、桌面恢复和客户记忆。另有三篇记录了开发中遇到的问题和复现过程。",
           ],
           links: [
+            { label: "从第一条询价到收齐尾款 · 上手教程", url: "note.html?id=quoteflow-start" },
+            { label: "查看 QuoteFlow 实战系列", url: "notes.html?series=quoteflow" },
             { label: "少买 50 个纸袋，为什么反而多花了 80 元？", url: "note.html?id=quoteflow-quantity" },
             { label: "客户改了数量，旧窗口还能发出原报价吗？", url: "note.html?id=quoteflow-stale-draft" },
             { label: "Windows 上，只读轮询为什么会影响保存？", url: "note.html?id=quoteflow-snapshot" },

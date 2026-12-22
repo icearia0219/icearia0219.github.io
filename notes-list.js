@@ -8,7 +8,8 @@
   const empty = document.querySelector("#notes-empty");
   const notesStatus = document.querySelector("#notes-status");
   const allCategories = "全部";
-  let selectedCategory = allCategories;
+  const requestedSeries = new URLSearchParams(location.search).get("series");
+  let selectedCategory = notes.find(note => note.series === requestedSeries)?.category ?? allCategories;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -28,12 +29,21 @@
     filterGroup.append(button);
   }
 
+  function paragraphText(item) {
+    if (typeof item === "string") return item;
+    if (item.figure) return item.figure.alt;
+    if (item.table) return [...item.table.columns, ...item.table.rows.flat()].join(" ");
+    if (item.list) return item.list.join(" ");
+    return item.code ?? item.quote;
+  }
+
   function searchMatches(note, terms) {
     const sections = note.sections.flatMap(section => [
-      section.title, ...section.paragraphs, section.figure?.caption,
+      section.title, ...section.paragraphs.map(paragraphText), section.figure?.caption,
       section.table?.caption, ...(section.table?.columns ?? []), ...(section.table?.rows.flat() ?? []),
     ]);
-    const searchable = [note.title, note.summary, note.category, ...sections].join(" ").toLowerCase();
+    const searchable = [note.title, note.summary, note.category, ...sections].join(" ")
+      .replace(/\[([^\]]+)\]\(https:\/\/[^)\s]+\)/g, "$1").toLowerCase();
     return terms.every(term => searchable.includes(term));
   }
 

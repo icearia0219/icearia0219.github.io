@@ -38,9 +38,31 @@
     return block;
   }
 
+  // Only format inline text, never evaluate HTML from a note.
+  function inline(node, text) {
+    const tokens = /\x60([^\x60\n]+)\x60|\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g;
+    let start = 0;
+    for (const match of text.matchAll(tokens)) {
+      node.append(text.slice(start, match.index));
+      const [raw, code, strong, label, url] = match;
+      if (url) {
+        const link = element("a", label);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        node.append(link);
+      } else {
+        node.append(element(code ? "code" : "strong", code || strong));
+      }
+      start = match.index + raw.length;
+    }
+    node.append(text.slice(start));
+    return node;
+  }
+
   function comparisonTable({ caption, columns, rows }) {
     const table = element("table", "", "note-table");
-    table.createCaption().textContent = caption;
+    if (caption) table.createCaption().textContent = caption;
     const header = table.createTHead().insertRow();
     for (const label of columns) {
       const cell = element("th", label);
@@ -50,15 +72,15 @@
     const body = table.createTBody();
     for (const [label, ...values] of rows) {
       const row = body.insertRow();
-      const cell = element("th", label);
+      const cell = inline(element("th"), label);
       cell.scope = "row";
       row.append(cell);
-      for (const value of values) row.insertCell().textContent = value;
+      for (const value of values) inline(row.insertCell(), value);
     }
     return table;
   }
 
-  function screenshot({ src, alt, caption }) {
+  function screenshot({ src, alt, caption, width = 1360, height = 900 }) {
     const figure = element("figure", "", "detail-figure");
     const link = element("a");
     link.href = src;
@@ -67,11 +89,35 @@
     const image = element("img");
     image.src = src;
     image.alt = alt;
-    image.width = 1360;
-    image.height = 900;
+    image.width = width;
+    image.height = height;
+    image.loading = "lazy";
     link.append(image);
-    figure.append(link, element("figcaption", caption));
+    figure.append(link);
+    if (caption) figure.append(element("figcaption", caption));
     return figure;
+  }
+
+  function paragraph(item) {
+    if (typeof item === "string") return inline(element("p"), item);
+    if (item.figure) return screenshot(item.figure);
+    if (item.quote) return inline(element("blockquote", "", "detail-callout"), item.quote);
+    if (item.list) {
+      const list = element(item.ordered ? "ol" : "ul", "", "note-steps");
+      for (const text of item.list) list.append(inline(element("li"), text));
+      return list;
+    }
+    if (item.table) {
+      const wrap = element("div", "", "note-scroll");
+      wrap.tabIndex = 0;
+      wrap.append(comparisonTable(item.table));
+      return wrap;
+    }
+    const pre = element("pre", "", "note-code");
+    pre.setAttribute("aria-label", item.language + " 代码");
+    pre.tabIndex = 0;
+    pre.append(element("code", item.code));
+    return pre;
   }
 
   function paperBagPricing() {
@@ -124,7 +170,14 @@
   const views = element("li", "", "note-views");
   views.dataset.noteViews = note.id;
   views.hidden = true;
-  pills.append(element("li", note.category), element("li", note.minutes + " 分钟阅读", "detail-reading-time"), views);
+  const series = note.series ? notes.filter((entry) => entry.series === note.series) : [];
+  const category = element("li", note.category);
+  if (series.length) {
+    const link = element("a", note.category + " · " + (series.indexOf(note) + 1) + " / " + series.length);
+    link.href = "notes.html?series=" + encodeURIComponent(note.series);
+    category.replaceChildren(link);
+  }
+  pills.append(category, element("li", note.minutes + " 分钟阅读", "detail-reading-time"), views);
   if (note.project) {
     const item = element("li");
     const project = element("a", "查看项目案例 →", "text-link");
@@ -134,9 +187,11 @@
   }
   pills.hidden = false;
 
-  for (const [index, item] of note.sections.entries()) {
-    const block = section("part-" + (index + 1), item.title);
-    block.append(...item.paragraphs.map((paragraph) => element("p", paragraph)));
+  let part = 0;
+  for (const item of note.sections) {
+    const block = item.title ? section("part-" + ++part, item.title) : element("div", "", "detail-section");
+    if (!item.title) article.append(block);
+    block.append(...item.paragraphs.map(paragraph));
     if (item.pricingDemo) block.append(paperBagPricing());
     if (item.figure) block.append(screenshot(item.figure));
     if (item.table) block.append(comparisonTable(item.table));
@@ -164,7 +219,23 @@
     section("sources", "参考资料").append(list);
   }
 
-  const others = notes.filter((entry) => entry.id !== note.id);
+  if (series.length) {
+    const list = element("ol", "", "note-series");
+    for (const entry of series) {
+      const row = element("li");
+      if (entry === note) {
+        row.setAttribute("aria-current", "page");
+        row.textContent = entry.title;
+      } else {
+        const link = element("a", entry.title);
+        link.href = "note.html?id=" + encodeURIComponent(entry.id);
+        row.append(link);
+      }
+      list.append(row);
+    }
+    section("series", note.category + " · 系列目录").append(list);
+  }
+  const others = notes.filter((entry) => entry.id !== note.id && !series.includes(entry));
   function relevance(entry) {
     if (note.project && entry.project === note.project) return 2;
     return entry.category === note.category ? 1 : 0;
