@@ -119,7 +119,7 @@ window.portfolioNotes = [
           "我建议先拿一张做过的旧单试试。在「客户管理」加一个客户，再到「商品中心」录入那张单上的几款商品，把不同采购量对应的单价也填好。商品多的话，可以下载模板，填完 Excel 再导入。",
           "然后找出客户当时发的那段话，贴回工作台。先看规格有没有选对，再把数量改到另一个价格档，看看算出来的结果和你手里的报价差在哪儿。",
           "目前软件按商品目录核价，运费、税费和定制加工费要另外核对。个人微信的消息需要自己复制过来，QuoteFlow 不会读取你的微信聊天记录，也不会替你发消息。",
-          "[QuoteFlow 的源码](https://github.com/icearia0219/QuoteFlow-Desktop) 已经公开。想先看看实际操作，可以直接看这段 [67 秒演示](https://github.com/icearia0219/QuoteFlow-Desktop/blob/ab9cbac7734d51de2e5d6317ceabc59a1f42341b/docs/QuoteFlow-demo-0.34.mp4)。",
+          "[QuoteFlow 的源码](https://github.com/icearia0219/QuoteFlow-Desktop) 已经公开。想先看看实际操作，可以直接看这段 [67 秒演示](https://icearia0219.github.io/quoteflow/)。",
           "平时要给客户报价的朋友，我想请教你们一个问题。**客户临时补哪一句话，最容易让你把单子改错？**",
           "欢迎在 [GitHub Issues](https://github.com/icearia0219/QuoteFlow-Desktop/issues) 给我出道题。商品和数字随便编，别贴真实的客户信息。如果能顺带说说这单你会怎么算，就更好了。"
         ]
