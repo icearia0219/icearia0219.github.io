@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuoteFlow · 智能报价与销售跟单 | 67 秒产品演示</title>
+  <meta name="description" content="用 67 秒看懂 QuoteFlow 怎样把客户询价变成报价单，处理客户改量，跟进发货与收款。开源、本地优先的 Windows 销售 CRM。">
+  <link rel="canonical" href="https://icearia0219.github.io/quoteflow/">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QuoteFlow · 智能报价与销售跟单">
+  <meta property="og:description" content="67 秒产品演示，从一条客户询价到收齐尾款。">
+  <meta property="og:url" content="https://icearia0219.github.io/quoteflow/">
+  <meta property="og:image" content="https://icearia0219.github.io/quoteflow/share.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="QuoteFlow 的商机看板，按进度查看报价和跟进日期">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:#121d32;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    main{width:min(968px,100% - 44px);margin:auto;padding:24px 0 40px}
+    header,nav,footer,h1{display:flex;align-items:center;gap:22px}
+    header,footer{justify-content:space-between}
+    a,button{color:#415472;text-decoration:none;font:inherit}
+    button{border:none;background:none;cursor:pointer;text-align:left;padding:0}
+    a:hover,button:hover,button[aria-current]{color:#164acb}
+    a:focus-visible,button:focus-visible{outline:3px solid #97bcff;outline-offset:4px}
+    h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.7px;gap:10px}
+    .download{display:inline-block;background:#1646c7;color:#fff;border-radius:10px;padding:8px 16px;font-weight:550}
+    .download:hover{background:#1236a0;color:white}
+    .lead{font-size:clamp(16px,2vw,20px);line-height:1.55;margin:26px 0 19px;font-weight:550}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#eef3fc;border:1px solid #dfe6ef;box-shadow:0 9px 32px #2446780c;border-radius:16px;overflow:hidden}
+    .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:18px 0 24px}
+    .chapters button{border-top:2px solid #e0e6ef;padding-top:9px;font-weight:550}
+    .chapters button:is(:hover,[aria-current]){border-color:#2854d7}
+    .chapters small{font-variant-numeric:tabular-nums;font-size:.85em;font-weight:500;display:block;color:#657490}
+    footer{border-top:1px solid #e7edf5;padding-top:18px;flex-wrap:wrap;gap:10px;font-size:14px;color:#5f7089}
+    footer nav{gap:17px;flex-wrap:wrap}
+    [hidden],html[lang=zh-CN] .en,html[lang=en] .zh{display:none}
+    @media(max-width:650px){
+      main{width:calc(100% - 32px);padding-top:17px}
+      header,nav{gap:12px}
+      h1{font-size:19px;gap:6px}
+      h1 img{width:26px;height:26px}
+      header nav{font-size:13px}
+      .download{padding:7px 11px}
+      .lead{margin:24px 0 16px}
+      video{border-radius:10px}
+      .chapters{grid-template-columns:repeat(2,1fr);gap:16px}
+      footer{font-size:13px;gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img src="logo.svg" width="34" height="34" alt="">QuoteFlow</h1>
+      <nav>
+        <a class="zh" href="https://github.com/icearia0219/QuoteFlow-Desktop#readme">GitHub ↗</a>
+        <a class="en" href="https://github.com/icearia0219/QuoteFlow-Desktop/blob/main/README.en.md">GitHub ↗</a>
+        <a class="download" href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><span class="zh">下载 Windows 版</span><span class="en">Windows ↓</span></a>
+      </nav>
+    </header>
+    <p class="lead zh">67 秒看完一笔订单，从客户询价、修改报价到发货收款。</p>
+    <p class="lead en">From a customer inquiry to the final payment in 67 seconds.</p>
+    <video controls playsinline preload="metadata" poster="poster.png" width="1600" height="900" aria-label="QuoteFlow 演示" src="demo-0.34.mp4">
+      <track kind="subtitles" src="en.vtt" srclang="en" label="English">
+      <a href="demo-0.34.mp4">MP4</a>
+    </video>
+    <div class="chapters" hidden>
+      <button type="button" data-at="3"><small>00:03</small><span class="zh">收到客户询价</span><span class="en">Review the inquiry</span></button>
+      <button type="button" data-at="19"><small>00:19</small><span class="zh">修改报价</span><span class="en">Revise the quote</span></button>
+      <button type="button" data-at="29"><small>00:29</small><span class="zh">确认并转单</span><span class="en">Create the order</span></button>
+      <button type="button" data-at="39"><small>00:39</small><span class="zh">收款与发货</span><span class="en">Log payments and ship</span></button>
+    </div>
+    <footer>
+      <nav>
+        <a class="zh" href="../note.html?id=quoteflow-start">图文上手</a>
+        <a class="zh" href="../notes.html?series=quoteflow">Agent 工程笔记</a>
+        <a class="en" href="https://github.com/icearia0219/QuoteFlow-Desktop/blob/main/README.en.md#quick-start">Quick start</a>
+        <a href="demo-0.34.mp4" download><span class="zh">下载视频</span><span class="en">Download video</span></a>
+        <a class="zh" href="?lang=en" lang="en">English</a>
+        <a class="en" href="./" lang="zh-CN">中文</a>
+      </nav>
+      <span class="zh">v0.34.0 录制 · 虚构演示数据</span>
+      <span class="en">Recorded on v0.34.0 with sample data</span>
+    </footer>
+  </main>
+  <script>
+    const video = document.querySelector("video")
+    if (new URLSearchParams(location.search).get("lang") === "en") {
+      document.documentElement.lang = "en"
+      document.title = "QuoteFlow | Sales CRM and AI quoting demo"
+      video.setAttribute("aria-label", "QuoteFlow sales and quoting demo")
+      video.textTracks[0].mode = "showing"
+    }
+    const chapters = document.querySelector(".chapters")
+    const buttons = Array.from(chapters.querySelectorAll("button"))
+    chapters.hidden = false
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        video.currentTime = Number(button.dataset.at)
+        video.play().catch(() => video.focus())
+      })
+    }
+    video.addEventListener("timeupdate", () => {
+      const active = buttons.filter(b => video.currentTime >= Number(b.dataset.at)).pop()
+      for (const b of buttons) {
+        if (b === active) b.setAttribute("aria-current", "step")
+        else b.removeAttribute("aria-current")
+      }
+    })
+  </script>
+</body>
+</html>
