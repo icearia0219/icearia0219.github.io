@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuoteFlow · 智能报价与销售跟单 | 67 秒产品演示</title>
-  <meta name="description" content="用 67 秒看懂 QuoteFlow 怎样把客户询价变成报价单，处理客户改量，跟进发货与收款。开源、本地优先的 Windows 销售 CRM。">
+  <title>QuoteFlow · 客户临时改量，Agent 如何重新报价？ | 48 秒会话工作台实录</title>
+  <meta name="description" content="48 秒看懂 QuoteFlow 会话工作台。客户分三条消息询价，又把数量从 100 个改成 200 个。Agent 合并来信、重新核价，销售核对后手动发送。">
   <link rel="canonical" href="https://icearia0219.github.io/quoteflow/">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="QuoteFlow · 智能报价与销售跟单">
-  <meta property="og:description" content="67 秒产品演示，从一条客户询价到收齐尾款。">
+  <meta property="og:title" content="QuoteFlow · 客户临时改量，Agent 如何重新报价？">
+  <meta property="og:description" content="48 秒会话工作台实录。Agent 合并三条询价消息，客户改量后拦住旧报价。销售核对新草稿后手动发送。">
   <meta property="og:url" content="https://icearia0219.github.io/quoteflow/">
-  <meta property="og:image" content="https://icearia0219.github.io/quoteflow/share.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="QuoteFlow 的商机看板，按进度查看报价和跟进日期">
+  <meta property="og:image" content="https://icearia0219.github.io/quoteflow/poster-workbench.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="QuoteFlow 合并三条来信，为 100 个小号白色礼盒核价 520 元">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     *{box-sizing:border-box}
@@ -31,13 +31,15 @@
     .download:hover{background:#1236a0;color:white}
     .lead{font-size:clamp(16px,2vw,20px);line-height:1.55;margin:26px 0 19px;font-weight:550}
     video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#eef3fc;border:1px solid #dfe6ef;box-shadow:0 9px 32px #2446780c;border-radius:16px;overflow:hidden}
-    .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:18px 0 24px}
+    .chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin:18px 0}
     .chapters button{border-top:2px solid #e0e6ef;padding-top:9px;font-weight:550}
     .chapters button:is(:hover,[aria-current]){border-color:#2854d7}
     .chapters small{font-variant-numeric:tabular-nums;font-size:.85em;font-weight:500;display:block;color:#657490}
+    .recording{color:#5f7089;font-size:14px;margin:0 0 20px}
     footer{border-top:1px solid #e7edf5;padding-top:18px;flex-wrap:wrap;gap:10px;font-size:14px;color:#5f7089}
     footer nav{gap:17px;flex-wrap:wrap}
     [hidden],html[lang=zh-CN] .en,html[lang=en] .zh{display:none}
+    @media(max-width:880px){.chapters{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:650px){
       main{width:calc(100% - 32px);padding-top:17px}
       header,nav{gap:12px}
@@ -62,37 +64,42 @@
         <a class="download" href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest"><span class="zh">下载 Windows 版</span><span class="en">Windows ↓</span></a>
       </nav>
     </header>
-    <p class="lead zh">67 秒看完一笔订单，从客户询价、修改报价到发货收款。</p>
-    <p class="lead en">From a customer inquiry to the final payment in 67 seconds.</p>
-    <video controls playsinline preload="metadata" poster="poster.png" width="1600" height="900" aria-label="QuoteFlow 演示" src="demo-0.34.mp4">
-      <track kind="subtitles" src="en.vtt" srclang="en" label="English">
-      <a href="demo-0.34.mp4">MP4</a>
+    <p class="lead zh">报价正要发出，客户把 100 个改成了 200 个。用 48 秒看 Agent 如何处理。</p>
+    <p class="lead en">The customer doubles the quantity just before you hit send. See how QuoteFlow handles it in 48 seconds.</p>
+    <video controls playsinline preload="metadata" poster="poster-workbench.png" width="1920" height="1080" aria-label="QuoteFlow 会话工作台操作实录" src="demo-workbench-48.mp4">
+      <track kind="subtitles" src="en.vtt?v=workbench-48" srclang="en" label="English">
+      <a href="demo-workbench-48.mp4">MP4</a>
     </video>
     <div class="chapters" hidden>
-      <button type="button" data-at="3"><small>00:03</small><span class="zh">收到客户询价</span><span class="en">Review the inquiry</span></button>
-      <button type="button" data-at="19"><small>00:19</small><span class="zh">修改报价</span><span class="en">Revise the quote</span></button>
-      <button type="button" data-at="29"><small>00:29</small><span class="zh">确认并转单</span><span class="en">Create the order</span></button>
-      <button type="button" data-at="39"><small>00:39</small><span class="zh">收款与发货</span><span class="en">Log payments and ship</span></button>
+      <button type="button" data-at="0"><small>00:00</small><span class="zh">客户连发三条</span><span class="en">Three messages</span></button>
+      <button type="button" data-at="5.49"><small>00:05</small><span class="zh">合并询价</span><span class="en">One inquiry</span></button>
+      <button type="button" data-at="12.63"><small>00:12</small><span class="zh">采纳为草稿</span><span class="en">Draft a reply</span></button>
+      <button type="button" data-at="19.61"><small>00:19</small><span class="zh">客户临时改量</span><span class="en">Quantity change</span></button>
+      <button type="button" data-at="28.43"><small>00:28</small><span class="zh">对比新旧报价</span><span class="en">Compare quotes</span></button>
+      <button type="button" data-at="35.62"><small>00:35</small><span class="zh">核对并发送</span><span class="en">Check and send</span></button>
     </div>
+    <p class="recording zh">客户网页和会话工作台均为操作实录。Agent 使用本地规则核价。镜头缩放、指针和高亮标注为后期添加。</p>
+    <p class="recording en">Both the customer chat and the sales workspace are screen recordings. The agent uses local pricing rules. Zooms, pointers and callouts were added in editing.</p>
     <footer>
       <nav>
         <a class="zh" href="../note.html?id=quoteflow-start">图文上手</a>
         <a class="zh" href="../notes.html?series=quoteflow">Agent 工程笔记</a>
         <a class="en" href="https://github.com/icearia0219/QuoteFlow-Desktop/blob/main/README.en.md#quick-start">Quick start</a>
-        <a href="demo-0.34.mp4" download><span class="zh">下载视频</span><span class="en">Download video</span></a>
+        <a href="demo-workbench-48.mp4" download><span class="zh">下载视频</span><span class="en">Download video</span></a>
         <a class="zh" href="?lang=en" lang="en">English</a>
         <a class="en" href="./" lang="zh-CN">中文</a>
       </nav>
-      <span class="zh">v0.34.0 录制 · 虚构演示数据</span>
-      <span class="en">Recorded on v0.34.0 with sample data</span>
+      <span class="zh">v0.34.1 录制 · 虚构演示数据</span>
+      <span class="en">Recorded on v0.34.1 with sample data</span>
     </footer>
   </main>
   <script>
     const video = document.querySelector("video")
     if (new URLSearchParams(location.search).get("lang") === "en") {
       document.documentElement.lang = "en"
-      document.title = "QuoteFlow | Sales CRM and AI quoting demo"
-      video.setAttribute("aria-label", "QuoteFlow sales and quoting demo")
+      document.title = "QuoteFlow | A last-minute quote change in 48 seconds"
+      document.querySelector('meta[name="description"]').content = "Watch the QuoteFlow agent combine three chat messages into one inquiry and block an outdated quote. You review and send the revised reply."
+      video.setAttribute("aria-label", "QuoteFlow chat and quoting demo")
       video.textTracks[0].mode = "showing"
     }
     const chapters = document.querySelector(".chapters")
@@ -104,13 +111,15 @@
         video.play().catch(() => video.focus())
       })
     }
-    video.addEventListener("timeupdate", () => {
+    function updateChapter() {
       const active = buttons.filter(b => video.currentTime >= Number(b.dataset.at)).pop()
       for (const b of buttons) {
         if (b === active) b.setAttribute("aria-current", "step")
         else b.removeAttribute("aria-current")
       }
-    })
+    }
+    updateChapter()
+    video.addEventListener("timeupdate", updateChapter)
   </script>
 </body>
 </html>

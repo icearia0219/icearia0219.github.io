@@ -1,43 +1,50 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:02.900
-From the first inquiry to final payment
+00:00:00.000 --> 00:00:05.320 line:78%
+Three messages, one question.
+How much for 100 small white gift boxes?
 
-00:00:03.000 --> 00:00:09.900
-A customer requests 500 paper bags and 200 gift boxes.
-The first quote totals CNY 2,440.
+00:00:05.490 --> 00:00:09.110 line:78%
+The agent combines the messages,
+finds the item and checks the price.
 
-00:00:10.000 --> 00:00:18.900
-Review the draft reply and save the first quote.
-Nothing is sent automatically.
+00:00:09.280 --> 00:00:12.190 line:78%
+Expand the inquiry to check
+the customer's exact words.
 
-00:00:19.000 --> 00:00:23.900
-The customer now wants 300 bags and no boxes.
+00:00:12.630 --> 00:00:16.980 line:78%
+Accepting the suggestion fills in a draft.
+Nothing goes to the customer yet.
 
-00:00:24.000 --> 00:00:28.900
-The smaller order changes the unit price to CNY 2.40.
-The revised total is CNY 720.
+00:00:17.120 --> 00:00:19.500 line:78%
+The ¥520 quote is ready to send.
 
-00:00:29.000 --> 00:00:38.900
-Confirm the revised quote, create the order
-and reserve 300 bags.
+00:00:19.610 --> 00:00:22.730 line:78%
+The customer adds one more message.
+“Make that 200, please.”
 
-00:00:39.000 --> 00:00:44.900
-Record a deposit of CNY 216.
-The outstanding balance is CNY 504.
+00:00:22.850 --> 00:00:24.900 line:78%
+Draft saved. Sending blocked.
 
-00:00:45.000 --> 00:00:50.900
-The customer collects the order.
-Stock is deducted and the reservation clears.
+00:00:25.100 --> 00:00:28.100 line:78%
+At 200 boxes, the unit price
+drops from ¥5.20 to ¥4.50.
 
-00:00:51.000 --> 00:00:56.900
-Record the final CNY 504 payment.
-The balance is now zero.
+00:00:28.430 --> 00:00:32.620 line:78%
+Compare the new ¥900 suggestion above
+with the original ¥520 draft below.
 
-00:00:57.000 --> 00:01:03.900
-Enter a separate inquiry from a customer record.
-100 small white gift boxes cost CNY 520.
+00:00:32.820 --> 00:00:35.440 line:78%
+Accept the new quote to update the draft.
 
-00:01:04.000 --> 00:01:06.900
-The first order is paid in full.
-CNY 216 + CNY 504 = CNY 720.
+00:00:35.620 --> 00:00:39.320 line:78%
+Check the recipient and the total,
+then click Send.
+
+00:00:39.820 --> 00:00:43.360 line:78%
+The customer receives just one reply,
+the confirmed quote for 200 boxes.
+
+00:00:43.560 --> 00:00:48.000 line:78%
+QuoteFlow
+Smart quotes and sales follow-up
