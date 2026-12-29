@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuoteFlow 在线试用 · 客户改量，重新核价并导出 Excel 报价单</title>
+  <meta name="description" content="客户把 100 个礼盒改成 200 个，新报价是 1040 元吗？在浏览器里体验阶梯报价、旧稿拦截和 Excel 样单。免费试用，无需安装或注册。">
+  <link rel="canonical" href="https://icearia0219.github.io/quoteflow/try/">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="客户把数量翻倍，报价也翻倍吗？ · QuoteFlow">
+  <meta property="og:description" content="试着接一笔礼盒询价，核对阶梯价，拿到一份 Excel 报价样单。无需下载软件。">
+  <meta property="og:url" content="https://icearia0219.github.io/quoteflow/try/">
+  <meta property="og:image" content="https://icearia0219.github.io/quoteflow/try/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  </svg>
+  <header><div class="wrap">
+    <a class="brand" href="../" id="brand"><img src="../logo.svg" width="32" height="32" alt="">QuoteFlow</a>
+    <nav>
+      <a href="../" id="watch" data-en="48s video">48 秒实录</a>
+      <button id="shareDemo"><svg aria-hidden="true"><use href="#share"/></svg><span data-en="Share">分享</span></button>
+      <a id="language" href="?lang=en" lang="en">EN</a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 参与演示，或<a href="../">看 48 秒操作实录</a>。</noscript>
+    <div class="heading">
+      <div>
+        <p class="overline" data-en="QUOTEFLOW  /  INTERACTIVE DEMO">QUOTEFLOW　/　在线试用</p>
+        <h1 data-en="Double the order. Double the price?">客户把数量翻倍，报价也翻倍吗？</h1>
+      </div>
+      <button id="restart"><svg aria-hidden="true"><use href="#reset"/></svg><span data-en="Reset">重新体验</span></button>
+    </div>
+    <div class="desk">
+      <section class="conversation" aria-labelledby="customer">
+        <div class="contact">
+          <svg class="avatar" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#e2ede3"/><path fill="#366a54" d="M20 32c0-9 2-19 13-21 1 13-4 16-10 17v4zM19 26C13 26 9 22 10 15c8 0 10 5 9 11"/></svg>
+          <div><h2 id="customer" data-en="Muhe Living">木禾生活</h2><span class="hint" data-en="Simulated conversation">模拟客户对话</span></div>
+        </div>
+        <p class="bubble" data-en="How much for 100 small white gift boxes?">白色的小号礼品盒，要 100 个，多少钱？</p>
+        <div class="draft">
+          <div><span id="draftLabel"></span><span id="locked"></span></div>
+          <p id="reply"></p>
+        </div>
+        <fieldset>
+          <legend data-en="Pick the buyer’s next message">选一句，模拟客户临时改量</legend>
+          <div class="choices">
+            <button data-qty="200" aria-pressed="false" data-en="Make it 200">改成 200 个吧</button>
+            <button data-qty="300" aria-pressed="false" data-en="Make it 300">改成 300 个吧</button>
+          </div>
+        </fieldset>
+        <p id="instruction" role="status"></p>
+      </section>
+      <section class="review" aria-labelledby="reviewHeading">
+        <div class="paper">
+          <div class="paperHead">
+            <h2 id="reviewHeading" data-en="Quote preview">报价单预览</h2>
+            <span id="status"></span>
+          </div>
+          <div class="item">
+            <svg aria-hidden="true" viewBox="0 0 82 74" class="box">
+              <path fill="#e3eafd" d="m4 56 37-14 38 13-37 16Z"/>
+              <path fill="#fafcff" stroke="#7590d8" d="M11 24v29l31 13 29-13V24Z"/>
+              <path fill="#dbe5ff" stroke="#7590d8" d="M42 37v29l29-13V24Z"/>
+              <path fill="#fff" stroke="#7590d8" d="m8 23 33-13 33 13-32 14z"/>
+              <path fill="#edf2ff" stroke="#7590d8" d="M8 23v9l34 14v-9z"/>
+              <path fill="#cbd9ff" stroke="#7590d8" d="M42 37v9l32-14v-9z"/>
+              <path fill="#244dc9" d="m20 18 7-3 34 14v28l-7 3V32z"/>
+              <path fill="#4779ea" d="m56 16 7 3-34 13v29l-7-3V29z"/>
+              <path d="M41 24C10-3 17 29 41 24 75 1 55 0 41 24Z" fill="none" stroke="#2651c5" stroke-width="4"/>
+            </svg>
+            <div><strong data-en="White gift box · Small">白色礼品盒（小号）</strong><small>BX-02</small></div>
+          </div>
+          <dl>
+            <div><dt data-en="Quantity">数量</dt><dd id="qty"></dd></div>
+            <div><dt data-en="Unit price">单价</dt><dd id="unit"></dd></div>
+          </dl>
+          <p class="tier" id="tier"></p>
+          <div class="total"><span data-en="Total (CNY)">合计（人民币）</span><strong id="total"></strong></div>
+        </div>
+        <div class="actions">
+          <button id="apply" class="primary" disabled><span id="applyLabel"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a id="export" class="primary" hidden download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Excel sample">下载 Excel 样单</span></a>
+          <button id="copyReply" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy draft">复制回复</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="caption">
+      <span data-en="A guided simulation with sample prices. No model calls or outgoing messages. Excel samples from v0.34.1 (Chinese).">模拟演示，仅用虚构数据，不调用模型、不发送消息。Excel 样单由桌面版 v0.34.1 导出。</span>
+    </div>
+    <section id="question">
+      <h2 data-en="When an order changes, what do you double-check?">平时客户改量，你最怕漏改哪一项？</h2>
+      <button id="respond" data-en="Share feedback →">说说你的做法 →</button>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/icearia0219/QuoteFlow-Desktop" data-en="Source on GitHub ↗">GitHub 源码 ↗</a>
+    <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest" data-en="Windows app ↗">下载 Windows 版 ↗</a>
+    <a id="guide" href="../../note.html?id=quoteflow-start" data-en="Quick start ↗">图文上手 ↗</a>
+  </footer>
+  <dialog id="feedback" aria-labelledby="title">
+    <form method="dialog">
+      <div class="top"><h2 id="title" data-en="Which detail is easy to miss?">哪一步最容易漏改？</h2><button class="close" data-en="Close">关闭</button></div>
+      <p data-en="Choose one to draft feedback. Leave out names, order details and customer messages.">选一项生成反馈。请勿包含客户信息、真实订单和聊天原文。</p>
+      <div class="options">
+        <button type="button" data-en="Unit price">阶梯单价</button>
+        <button type="button" data-en="Message draft">回复草稿</button>
+        <button type="button" data-en="Excel quote">Excel 报价单</button>
+        <button type="button" data-en="Delivery date">交期</button>
+      </div>
+      <textarea id="note" maxlength="280" rows="3" aria-label="反馈内容" placeholder="也可以直接写一句…"></textarea>
+      <div class="send">
+        <button type="button" id="copyNote" class="primary" data-en="Copy">复制反馈</button>
+        <a id="mail" data-en="Email ↗">写邮件 ↗</a>
+        <a id="issue" data-en="GitHub (public) ↗">GitHub 公开反馈 ↗</a>
+      </div>
+      <p data-en="Nothing is submitted here. Paste it into your chat or send it yourself via email or GitHub.">本页不会自动提交。复制后发给邀请你的人，或在邮箱、GitHub 中确认发送。</p>
+    </form>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</body>
+</html>
