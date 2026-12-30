@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 630" fill="none">
+<defs>
+ <linearGradient id="sheet" x2=".8" y2="1"><stop stop-color="#fafcff"/><stop offset=".6" stop-color="#d4e5ff"/><stop offset="1" stop-color="#94beff"/></linearGradient>
+ <linearGradient id="base" x2="1" y2=".8"><stop stop-color="#71aaff"/><stop offset=".48" stop-color="#346cff"/><stop offset="1" stop-color="#103cd2"/></linearGradient>
+ <linearGradient id="paper" x1=".15" x2=".92" y2=".88"><stop stop-color="#fff"/><stop offset="1" stop-color="#edfbff" stop-opacity=".62"/></linearGradient>
+ <linearGradient id="side"><stop stop-color="#2667ff"/><stop offset=".49" stop-color="#1238a8"/><stop offset=".5" stop-color="#3168ff"/><stop offset="1" stop-color="#1535a8"/></linearGradient>
+ <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+ <path id="tile" d="M137 278 Q111 263 137 248 L334 135 Q360 120 386 135 L583 248 Q609 263 583 278 L386 391 Q360 406 334 391Z"/>
+ <path id="edge" d="M124 263V277Q124 285 137 292L334 405Q360 420 386 405L583 292Q596 285 596 277V263Q596 271 583 278L386 391Q360 406 334 391L137 278Q124 271 124 263"/>
+ <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.15" fill="#275fe2" opacity=".5"/></pattern>
+ <path id="orbit" d="M-30 322Q50 323 120 282L356 147Q420 110 546 110H744"/>
+</defs>
+<g stroke="#85aafa" stroke-width="1.25" opacity=".62">
+ <use href="#orbit" transform="translate(0 -36)"/><use href="#orbit" transform="translate(0 -46)"/><use href="#orbit" transform="translate(0 -56)"/>
+ <use href="#orbit" transform="rotate(180 360 322) translate(0 -3)"/><use href="#orbit" transform="rotate(180 360 322) translate(0 -13)"/><use href="#orbit" transform="rotate(180 360 322) translate(0 -23)"/>
+ <path d="M20 160L700 550 M20 100L720 502 M20 505L700 115 M60 570L720 191" stroke-dasharray="4 7"/>
+</g>
+<g fill="#2962fc"><circle cx="83" cy="254" r="5"/><circle cx="617" cy="546" r="5"/><circle cx="576" cy="64" r="5"/></g>
+<use href="#tile" transform="translate(0 168)" filter="url(#blur)" fill="#154acf" opacity=".22"/>
+<g transform="translate(0 120)"><use href="#edge" fill="url(#side)"/><use href="#tile" fill="url(#base)" stroke="#3f71ff" stroke-width="2"/>
+<use href="#tile" transform="translate(360 263) scale(.74) translate(-360 -263)" stroke="#fff" opacity=".55" stroke-width="2" stroke-dasharray="5 6"/></g>
+<g transform="translate(0 31)">
+ <use href="#edge" fill="#94baff" opacity=".92"/><use href="#tile" fill="url(#sheet)" stroke="#fff" stroke-width="2"/>
+ <use href="#tile" fill="url(#dots)" opacity=".6"/>
+ <ellipse cx="360" cy="263" rx="116" ry="65" fill="#346aff" opacity=".18" filter="url(#blur)"/>
+</g>
+<g stroke="#2965ff" stroke-width="2" stroke-dasharray="4 5"><path d="M124 193v145 M596 193v145 M360 315v104"/></g>
+<g transform="translate(0 -77)">
+ <use href="#edge" fill="#bed9ff"/><use href="#tile" fill="url(#paper)" stroke="#fff" stroke-width="2.5"/>
+ <use href="#tile" transform="translate(360 263) scale(.93) translate(-360 -263)" stroke="#8fb7ff" stroke-width="1.5"/>
+ <g transform="matrix(.87 .5 -.87 .5 360 258)"><rect x="-75" y="-75" width="150" height="150" rx="40" fill="url(#base)"/>
+ <path d="M-40 31V-31L0 11L40-31V31" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="15"/></g>
+</g>
+<g fill="#fff" stroke="#2461ff" stroke-width="3">
+ <circle cx="124" cy="187" r="7"/><circle cx="596" cy="187" r="7"/><circle cx="360" cy="326" r="7"/>
+</g></svg>

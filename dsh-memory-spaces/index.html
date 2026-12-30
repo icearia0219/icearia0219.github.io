@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆空间 · Memory Spaces for DeepSeek Harness</title>
+<meta name="description" content="在 DeepSeek Harness 中保存项目决策，指定能引用它的会话，发送前逐条查看。含 Web 与 Windows Desktop 安装指南。">
+<meta property="og:title" content="记忆空间 · Memory Spaces for DeepSeek Harness">
+<meta property="og:description" content="从会话 A 保存决策，到会话 B 发送前检查。14 秒看懂跨会话记忆。">
+<meta property="og:image" content="https://icearia0219.github.io/dsh-memory-spaces/preview.png">
+<meta name="theme-color" content="#f4f8ff">
+<link rel="icon" href="spaces.svg">
+<link rel="stylesheet" href="screen.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+  <a class="wordmark" href="./" aria-label="Memory Spaces"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path d="M2 22l14 8 14-8M2 16l14 8 14-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path fill="currentColor" d="M1 10l15-8 15 8-15 8z"/></svg>Memory Spaces</a>
+  <a class="wide" href="#install" data-en="Install">安装</a><a class="wide" href="#feedback" data-en="Feedback">反馈</a>
+  <a href="https://github.com/icearia0219/dsh-memory-spaces">GitHub ↗</a>
+  <a id="lang" href="?lang=en" lang="en">EN</a>
+</nav></header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <div class="label">DeepSeek Harness <span>/</span> <span data-en="Community plugin">社区插件</span></div>
+    <h1 data-en="Memory Spaces">记忆空间</h1>
+    <p class="lead" data-en="Save a decision in one session. Choose which other sessions can use it and review each match before sending.">在一个会话里记下项目决策。哪些会话可以引用、这次要不要用，都由你决定。</p>
+    <div class="actions"><a class="primary" href="#install"><span data-en="Install the plugin">安装插件</span> ↓</a><a href="#demo" data-en="See the demo ↘">看实际操作 ↘</a></div>
+  </div>
+  <img class="art" src="spaces.svg" alt="" width="720" height="630" fetchpriority="high">
+</section>
+<section id="demo" class="layout">
+  <div class="heading"><div class="label" data-en="01 / Web walkthrough">01 / Web 实录</div>
+    <h2 data-en="One decision, two sessions.">两个会话，<br>同一条项目决策。</h2>
+    <p data-en="A saved the launch color for Orion. When B types Orion, the composer shows the saved color. Clear the checkbox to leave it out of this message.">A 保存了 Orion 的发布配色。B 输入 Orion，发送前就能看到这条记忆。取消勾选，配色便不会随本轮消息发出。</p>
+    <a class="link" id="tutorial" href="https://github.com/icearia0219/dsh-memory-spaces/blob/main/README.zh.md#用两个会话试一条记忆" data-en="Try it with two sessions ↗">跟着步骤试一次 ↗</a>
+  </div>
+  <figure>
+    <button id="play" type="button" aria-label="播放 14 秒演示" aria-pressed="false">
+      <img src="preview.png" alt="B 的共享记忆预览显示 A 保存的 Orion 配色" width="960" height="496" id="screen">
+    </button>
+    <figcaption><button id="toggle" type="button" data-en="▶ Play 14 s">▶ 播放 14 秒</button><span data-en="Test sessions · local model stub">测试会话 · 本地模拟模型</span></figcaption>
+    <noscript><a href="demo.gif">查看 GIF · Watch GIF</a></noscript>
+  </figure>
+</section>
+<section id="install" class="layout">
+  <div class="heading"><div class="label" data-en="02 / Get started">02 / 快速开始</div>
+    <h2 data-en="Choose your host.">你在哪用 DSH？</h2>
+    <p data-en="These steps pair DSH 0.4.0-rc.1 with plugin 0.2.0. Each profile has its own installation. Back up your database before upgrading.">下方步骤对应 DSH 0.4.0-rc.1 和插件 0.2.0。不同配置需分别安装。已有数据请先备份。</p>
+    <a class="link" href="https://github.com/icearia0219/dsh-memory-spaces/blob/main/docs/DSH_COMPATIBILITY.md" data-en="Other versions and checks ↗">其他版本与测试记录 ↗</a>
+    <a class="link" href="https://github.com/icearia0219/dsh-memory-spaces/blob/main/docs/BACKUP_AND_RECOVERY.md" data-en="Backup instructions ↗">备份指南 ↗</a>
+  </div>
+  <div class="host">
+    <div class="switch"><button aria-pressed="true" aria-controls="web">Web</button><button aria-pressed="false" aria-controls="desktop">Windows Desktop</button></div>
+    <div id="web">
+      <h3 data-en="Stop DSH Web first.">先停止 DSH Web</h3>
+      <p data-en="Check dsh --version and node --version in your terminal. Use Node.js ^24.22.3 or >=26.13.1.">在终端用 dsh --version 和 node --version 检查版本。Node.js 需要满足 ^24.22.3 或 >=26.13.1。</p>
+      <div class="code"><pre><code>dsh plugin --profile web add dsh-memory-spaces@0.2.0
+dsh web</code></pre><button class="copy" data-en="Copy">复制</button></div>
+      <p data-en="In a session with messages, open Memory spaces (记忆空间) in the header. We verified saving, previewing and excluding a memory across two Web sessions.">打开已有消息的会话，点击标题栏的「记忆空间」。已在 Web 验证跨会话保存、预览与取消引用。</p>
+    </div>
+    <div id="desktop">
+      <h3 data-en="Use the CLI bundled with Desktop.">使用桌面版自带的命令行</h3>
+      <p data-en="Open Desktop once. Enable its dsh command from the app menu, then quit the app fully. In a new terminal, check dsh --version and run the commands below. The standalone npm CLI cannot manage this profile.">先打开桌面版，通过应用菜单管理 dsh 命令，再完全退出。新开终端，用 dsh --version 核对版本。独立 npm 版 CLI 无法管理 desktop 配置。</p>
+      <div class="code"><pre><code>dsh plugin --profile desktop add dsh-memory-spaces@0.2.0
+dsh plugin --profile desktop list</code></pre><button class="copy" data-en="Copy">复制</button></div>
+      <p data-en="Reopen Desktop. Tested on the Windows x64 packaged host through installation and restart. Native window interaction remains untested.">确认列表出现插件后，重新打开桌面版。已验证 Windows x64 打包宿主安装与重启加载，尚未实测原生窗口交互。</p>
+      <a class="link" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.0-rc.1/apps/desktop/README.zh.md#bundled-command-runtime" id="desktopGuide" data-en="Desktop CLI instructions ↗">桌面版命令说明 ↗</a>
+    </div>
+    <span role="status" id="copyStatus"></span>
+  </div>
+</section>
+<section id="feedback" class="layout">
+  <div><div class="label" data-en="03 / First impressions">03 / 试用反馈</div>
+  <h2 data-en="How far did you get?">你试到了哪一步？</h2></div>
+  <div><p data-en="Did the color appear in B? Pick one result on GitHub, even if the install failed. Your response will be public. Leave out credentials and private chats.">在 B 里看到配色了吗？没装上也欢迎反馈。在 GitHub 选一项结果即可。反馈会公开显示，请勿附上密钥或私人对话。</p>
+  <a class="primary" href="https://github.com/icearia0219/dsh-memory-spaces/issues/new?template=quick-feedback.yml" data-en="Give feedback on GitHub ↗">去 GitHub 反馈 ↗</a></div>
+</section>
+</main>
+<footer><a href="https://github.com/icearia0219">@icearia0219</a><span>MIT</span><a href="https://dshopen.org/zh/plugins/dsh-memory-spaces/" id="market" data-en="Open Plugin Market ↗">开放插件市场 ↗</a><a href="https://www.npmjs.com/package/dsh-memory-spaces">npm ↗</a></footer>
+</body></html>
