@@ -65,7 +65,9 @@ del{font-size:14px;font-weight:400;color:#66738b;margin-inline-end:12px}
 #copyReply{background:white;color:var(--blue);border:1px solid #c1d1f1;flex:.8}
 .caption{margin:14px 0 30px}
 #question{border-top:1px solid var(--rule);padding:22px 0 28px}
-#privacy{color:var(--muted);font-size:14px}
+.poll{display:flex;align-items:center;gap:12px;margin-top:14px}
+#vote{flex:none;padding:6px 14px}
+#result,#privacy{color:var(--muted);font-size:14px}
 .send button:not(.primary){color:var(--blue)}
 .send button:not(.primary):disabled{color:var(--muted);cursor:default}
 footer{justify-content:flex-start;gap:25px;padding-bottom:26px;flex-wrap:wrap}

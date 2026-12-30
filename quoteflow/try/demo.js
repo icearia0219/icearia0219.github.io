@@ -140,7 +140,41 @@ if (navigator.share) {
   copyNote.classList.remove("primary")
 }
 
+const vote = $("#vote")
+const result = $("#result")
+const explanation = result.textContent
+let voting = false
+let voted = false
+const selectedChoice = () => $(".options button[aria-pressed=true]")
+vote.onclick = async () => {
+  const option = selectedChoice()
+  if (voting || voted || !option) return
+  voting = true
+  updateFeedback()
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 9000)
+  result.textContent = t("正在提交所选项…", "Submitting your choice…")
+  try {
+    const response = await fetch("https://br-plain-sunset-bith51sl-qfpoll.compute.c-5.ap-southeast-1.aws.neon.tech/", {
+      method: "POST", credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ choice: option.dataset.choice }),
+      signal: controller.signal
+    })
+    if (response.status !== 204) throw new Error()
+    voted = true
+    result.textContent = t("已计入「" + option.textContent + "」。未提交文字。", "Vote counted for “" + option.textContent + "”. No text sent.")
+  } catch {
+    result.textContent = t("未能确认投票，可复制反馈或发邮件。", "Vote unconfirmed. Copy or email your feedback instead.") + " " + explanation
+  } finally {
+    clearTimeout(timeout)
+    voting = false
+    updateFeedback()
+  }
+}
+
 function updateFeedback() {
+  vote.disabled = voting || voted || !selectedChoice()
   for (const action of document.querySelectorAll(".send button")) action.disabled = !note.value.trim()
 }
 
