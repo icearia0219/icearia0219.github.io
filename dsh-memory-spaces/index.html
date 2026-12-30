@@ -34,6 +34,7 @@
   <div class="heading"><div class="label" data-en="01 / Web walkthrough">01 / Web 实录</div>
     <h2 data-en="One decision, two sessions.">两个会话，<br>同一条项目决策。</h2>
     <p data-en="A saved the launch color for Orion. When B types Orion, the composer shows the saved color. Clear the checkbox to leave it out of this message.">A 保存了 Orion 的发布配色。B 输入 Orion，发送前就能看到这条记忆。取消勾选，配色便不会随本轮消息发出。</p>
+    <p data-en="In Confirm mode, switch back to your draft or press Refresh to recheck your choices. If A replaced a memory, B can review the new version before selecting it.">使用「发送前确认」时，切回草稿或点「刷新」就能检查已选项。A 替换记忆后，B 可以先看新版，再决定是否勾选。</p>
     <a class="link" id="tutorial" href="https://github.com/icearia0219/dsh-memory-spaces/blob/main/README.zh.md#用两个会话试一条记忆" data-en="Try it with two sessions ↗">跟着步骤试一次 ↗</a>
   </div>
   <figure>
@@ -47,7 +48,7 @@
 <section id="install" class="layout">
   <div class="heading"><div class="label" data-en="02 / Get started">02 / 快速开始</div>
     <h2 data-en="Choose your host.">你在哪用 DSH？</h2>
-    <p data-en="These steps pair DSH 0.4.0-rc.1 with plugin 0.2.0. Each profile has its own installation. Back up your database before upgrading.">下方步骤对应 DSH 0.4.0-rc.1 和插件 0.2.0。不同配置需分别安装。已有数据请先备份。</p>
+    <p data-en="These steps pair DSH 0.4.0-rc.1 with plugin 0.2.1. Each profile has its own installation. Back up your database before upgrading.">下方步骤对应 DSH 0.4.0-rc.1 和插件 0.2.1。不同配置需分别安装。已有数据请先备份。</p>
     <a class="link" href="https://github.com/icearia0219/dsh-memory-spaces/blob/main/docs/DSH_COMPATIBILITY.md" data-en="Other versions and checks ↗">其他版本与测试记录 ↗</a>
     <a class="link" href="https://github.com/icearia0219/dsh-memory-spaces/blob/main/docs/BACKUP_AND_RECOVERY.md" data-en="Backup instructions ↗">备份指南 ↗</a>
   </div>
@@ -56,14 +57,14 @@
     <div id="web">
       <h3 data-en="Stop DSH Web first.">先停止 DSH Web</h3>
       <p data-en="Check dsh --version and node --version in your terminal. Use Node.js ^24.22.3 or >=26.13.1.">在终端用 dsh --version 和 node --version 检查版本。Node.js 需要满足 ^24.22.3 或 >=26.13.1。</p>
-      <div class="code"><pre><code>dsh plugin --profile web add dsh-memory-spaces@0.2.0
+      <div class="code"><pre><code>dsh plugin --profile web add dsh-memory-spaces@0.2.1
 dsh web</code></pre><button class="copy" data-en="Copy">复制</button></div>
       <p data-en="In a session with messages, open Memory spaces (记忆空间) in the header. We verified saving, previewing and excluding a memory across two Web sessions.">打开已有消息的会话，点击标题栏的「记忆空间」。已在 Web 验证跨会话保存、预览与取消引用。</p>
     </div>
     <div id="desktop">
       <h3 data-en="Use the CLI bundled with Desktop.">使用桌面版自带的命令行</h3>
       <p data-en="Open Desktop once. Enable its dsh command from the app menu, then quit the app fully. In a new terminal, check dsh --version and run the commands below. The standalone npm CLI cannot manage this profile.">先打开桌面版，通过应用菜单管理 dsh 命令，再完全退出。新开终端，用 dsh --version 核对版本。独立 npm 版 CLI 无法管理 desktop 配置。</p>
-      <div class="code"><pre><code>dsh plugin --profile desktop add dsh-memory-spaces@0.2.0
+      <div class="code"><pre><code>dsh plugin --profile desktop add dsh-memory-spaces@0.2.1
 dsh plugin --profile desktop list</code></pre><button class="copy" data-en="Copy">复制</button></div>
       <p data-en="Reopen Desktop. Tested on the Windows x64 packaged host through installation and restart. Native window interaction remains untested.">确认列表出现插件后，重新打开桌面版。已验证 Windows x64 打包宿主安装与重启加载，尚未实测原生窗口交互。</p>
       <a class="link" href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.0-rc.1/apps/desktop/README.zh.md#bundled-command-runtime" id="desktopGuide" data-en="Desktop CLI instructions ↗">桌面版命令说明 ↗</a>
