@@ -10,7 +10,7 @@ button:active:not(:disabled),.primary:active{transform:translateY(1px)}
 button svg,a svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .wrap{width:min(1040px,100% - 88px);margin:auto}
 header{background:#fff;border-bottom:1px solid var(--rule)}
-header .wrap,nav,.heading,.contact,.paperHead,.total,.item,dl div,.draft div,.actions,#question,footer,.top,.options,.send{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .wrap,nav,.heading,.contact,.paperHead,.total,.item,dl div,.draft div,.actions,footer,.options,.send{display:flex;align-items:center;justify-content:space-between;gap:14px}
 header .wrap{height:70px}
 .brand{font-size:23px;letter-spacing:-.95px;font-weight:750;gap:10px}
 nav{gap:25px}
@@ -64,19 +64,17 @@ del{font-size:14px;font-weight:400;color:#66738b;margin-inline-end:12px}
 .primary:disabled{background:#d6e3fc;color:#405a84;cursor:default}
 #copyReply{background:white;color:var(--blue);border:1px solid #c1d1f1;flex:.8}
 .caption{margin:14px 0 30px}
-#question{border-top:1px solid var(--rule);padding:22px 0}
-#respond,#question button,.send a{color:var(--blue)}
+#question{border-top:1px solid var(--rule);padding:22px 0 28px}
+#privacy{color:var(--muted);font-size:14px}
+.send button:not(.primary){color:var(--blue)}
+.send button:not(.primary):disabled{color:var(--muted);cursor:default}
 footer{justify-content:flex-start;gap:25px;padding-bottom:26px;flex-wrap:wrap}
-dialog{max-width:min(465px,100% - 32px);color:var(--text);border:0;padding:28px;border-radius:18px;box-shadow:0 12px 60px #06163429}
-dialog::backdrop{background:#0c1e426b}
-dialog p,.close{font-size:14px;color:var(--muted)}
-dialog p{margin-top:12px}
 .options,.send{gap:8px;justify-content:flex-start;flex-wrap:wrap}
 .options{margin-top:16px}
 .options button{font-size:14px;min-height:38px;padding:6px 11px}
-textarea{padding:10px 14px;border:1px solid #b3c1db;border-radius:8px;width:100%;resize:vertical;margin:14px 0;display:block}
-.send{gap:17px;font-size:14px}
-.send button{padding:6px 14px}
+textarea{padding:10px 14px;border:1px solid #b3c1db;border-radius:8px;width:100%;resize:vertical;margin:14px 0 8px;display:block;font-size:16px}
+.send{gap:4px 18px;font-size:14px;margin-top:14px}
+.send .primary{padding:6px 14px}
 .toast{position:fixed;left:50%;bottom:8vh;transform:translateX(-50%);background:#12294b;color:#fff;padding:10px 16px;border-radius:9px;text-align:center;width:max-content;max-width:90vw}
 @media(min-width:901px) and (max-height:700px){
   header .wrap{height:58px}
@@ -127,9 +125,11 @@ textarea{padding:10px 14px;border:1px solid #b3c1db;border-radius:8px;width:100%
   .total strong{font-size:27px}
   .actions{margin-top:13px;font-size:14px}
   .caption{margin:12px 0 20px}
-  #question{display:block;padding:18px 0 10px}
+  #question{padding:18px 0}
+  .options,.send{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .send .primary{padding-inline:6px}
+  .send #shareNote[hidden]+#copyNote{grid-column:1/-1}
   footer{gap:14px;font-size:13px}
-  dialog{padding:20px}
 }
 @media(max-width:360px){
   .brand{font-size:17px}

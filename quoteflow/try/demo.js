@@ -14,7 +14,7 @@ if (english) {
   $("#watch").href = $("#brand").href = "../?lang=en"
   $("#guide").href = "https://github.com/icearia0219/QuoteFlow-Desktop/blob/main/README.en.md#quick-start"
   note.setAttribute("aria-label", "Your feedback")
-  note.placeholder = "Or write a sentence of your own…"
+  note.placeholder = "Choose an option or describe a made-up example…"
 }
 
 const choices = document.querySelectorAll("[data-qty]")
@@ -116,33 +116,40 @@ async function copyText(text, success) {
 $("#copyReply").onclick = () => copyText($("#reply").textContent, t("回复已复制", "Draft copied"))
 $("#shareDemo").onclick = async () => {
   const url = new URL(english ? "./?lang=en" : "./", location.href).href
+  const text = t(
+    "100 个礼盒报 520 元，改成 200 个该报多少？试试这笔模拟订单，告诉我你最容易漏改哪一步。",
+    "100 gift boxes cost ¥520. How much for 200? Try this sample order and tell me which detail you might miss."
+  )
   if (navigator.share) {
     try {
-      await navigator.share({ title: document.title, url })
+      await navigator.share({ title: document.title, text, url })
       return
     } catch (error) {
       if (error.name === "AbortError") return
     }
   }
-  await copyText(url, t("已复制试用链接", "Demo link copied"))
+  await copyText(text + "\n" + url, t("已复制试用邀请和链接", "Invitation and link copied"))
 }
 
-const dialog = $("#feedback")
+const shareNote = $("#shareNote")
+const copyNote = $("#copyNote")
 const options = document.querySelectorAll(".options button")
+const subject = t("QuoteFlow 在线试用反馈", "QuoteFlow demo feedback")
+if (navigator.share) {
+  shareNote.hidden = false
+  copyNote.classList.remove("primary")
+}
+
 function updateFeedback() {
-  const subject = t("QuoteFlow 在线试用反馈", "QuoteFlow demo feedback")
-  const feedback = note.value.trim()
-  $("#mail").href = "mailto:1749504068@qq.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(feedback)
-  $("#issue").href = "https://github.com/icearia0219/QuoteFlow-Desktop/issues/new?" +
-    new URLSearchParams({ title: subject, body: feedback || t("我希望…", "I would like…") })
-  $("#copyNote").disabled = !feedback
+  for (const action of document.querySelectorAll(".send button")) action.disabled = !note.value.trim()
 }
-$("#respond").onclick = () => {
-  updateFeedback()
-  dialog.showModal()
-}
+
 for (const option of options) option.onclick = () => {
-  const answer = t("客户改量后，我最怕漏改的是" + option.textContent + "。", "Easy to miss when an order changes — " + option.textContent + ".")
+  const selected = option.getAttribute("aria-pressed") === "true"
+  const answer = selected ? "" : t(
+    "客户改量后，我最怕漏改的是" + option.textContent + "。",
+    "Easy to miss when an order changes — " + option.textContent + "."
+  )
   const previous = note.dataset.suggestion || ""
   const freeText = note.value.startsWith(previous) ? note.value.slice(previous.length).trim() : note.value.trim()
   const value = [answer, freeText].filter(Boolean).join(" ")
@@ -152,20 +159,37 @@ for (const option of options) option.onclick = () => {
   }
   note.value = value
   note.dataset.suggestion = answer
-  for (const button of options) button.setAttribute("aria-pressed", button === option)
+  for (const button of options) button.setAttribute("aria-pressed", !selected && button === option)
   updateFeedback()
 }
 note.oninput = () => {
-  if (!note.value.startsWith(note.dataset.suggestion)) {
+  if (!note.value.startsWith(note.dataset.suggestion || "")) {
     delete note.dataset.suggestion
     for (const button of options) button.setAttribute("aria-pressed", "false")
   }
   updateFeedback()
 }
-$("#copyNote").onclick = async () => {
-  const value = note.value.trim()
-  if (value) {
-    dialog.close()
-    await copyText(value, t("已复制，请发给邀请你的人", "Copied. Paste it into your chat."))
+updateFeedback()
+
+shareNote.onclick = async () => {
+  try {
+    await navigator.share({ text: note.value.trim() })
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      shareNote.hidden = true
+      copyNote.classList.add("primary")
+      copyNote.focus()
+    }
   }
+}
+copyNote.onclick = () => copyText(note.value.trim(), t("已复制，请发给邀请你的人", "Copied. Paste it into your chat."))
+
+// Build destinations only on explicit action. Keep draft text out of link previews and prefetches.
+$("#mail").onclick = () => {
+  const query = new URLSearchParams({ subject, body: note.value.trim() })
+  location.href = "mailto:1749504068@qq.com?" + query.toString().replaceAll("+", "%20")
+}
+$("#issue").onclick = () => {
+  const query = new URLSearchParams({ title: subject, body: note.value.trim() })
+  window.open("https://github.com/icearia0219/QuoteFlow-Desktop/issues/new?" + query, "_blank", "noopener,noreferrer")
 }

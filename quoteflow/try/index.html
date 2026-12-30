@@ -101,9 +101,22 @@
     <div class="caption">
       <span data-en="A guided simulation with sample prices. No model calls or outgoing messages. Excel samples from v0.34.1 (Chinese).">模拟演示，仅用虚构数据，不调用模型、不发送消息。Excel 样单由桌面版 v0.34.1 导出。</span>
     </div>
-    <section id="question">
-      <h2 data-en="When an order changes, what do you double-check?">平时客户改量，你最怕漏改哪一项？</h2>
-      <button id="respond" data-en="Share feedback →">说说你的做法 →</button>
+    <section id="question" aria-labelledby="feedbackTitle">
+      <h2 id="feedbackTitle" data-en="When an order changes, what’s easy to miss?">平时客户改量，你最怕漏改哪一项？</h2>
+      <div class="options">
+        <button aria-pressed="false" data-en="Unit price">阶梯单价</button>
+        <button aria-pressed="false" data-en="Message draft">回复草稿</button>
+        <button aria-pressed="false" data-en="Excel quote">Excel 报价单</button>
+        <button aria-pressed="false" data-en="Delivery date">交期</button>
+      </div>
+      <textarea id="note" maxlength="280" rows="2" aria-label="反馈内容" aria-describedby="privacy" placeholder="选一项或写一句，例如「改了数量，交期也得重新算」"></textarea>
+      <p id="privacy" data-en="Use made-up examples only. Nothing is sent automatically. Share with the person who invited you or contact the author by email or GitHub.">请只用虚构例子。此页不会自动提交。你可以把反馈发给邀请你的人，或通过邮件、GitHub 联系作者。</p>
+      <div class="send">
+        <button id="shareNote" class="primary" hidden disabled data-en="Share feedback…">分享反馈…</button>
+        <button id="copyNote" class="primary" disabled data-en="Copy feedback">复制反馈</button>
+        <button id="mail" disabled data-en="Email author ↗">写邮件给作者 ↗</button>
+        <button id="issue" disabled data-en="GitHub (public) ↗">GitHub 公开反馈 ↗</button>
+      </div>
     </section>
   </main>
   <footer class="wrap">
@@ -111,25 +124,6 @@
     <a href="https://github.com/icearia0219/QuoteFlow-Desktop/releases/latest" data-en="Windows app ↗">下载 Windows 版 ↗</a>
     <a id="guide" href="../../note.html?id=quoteflow-start" data-en="Quick start ↗">图文上手 ↗</a>
   </footer>
-  <dialog id="feedback" aria-labelledby="title">
-    <form method="dialog">
-      <div class="top"><h2 id="title" data-en="Which detail is easy to miss?">哪一步最容易漏改？</h2><button class="close" data-en="Close">关闭</button></div>
-      <p data-en="Choose one to draft feedback. Leave out names, order details and customer messages.">选一项生成反馈。请勿包含客户信息、真实订单和聊天原文。</p>
-      <div class="options">
-        <button type="button" data-en="Unit price">阶梯单价</button>
-        <button type="button" data-en="Message draft">回复草稿</button>
-        <button type="button" data-en="Excel quote">Excel 报价单</button>
-        <button type="button" data-en="Delivery date">交期</button>
-      </div>
-      <textarea id="note" maxlength="280" rows="3" aria-label="反馈内容" placeholder="也可以直接写一句…"></textarea>
-      <div class="send">
-        <button type="button" id="copyNote" class="primary" data-en="Copy">复制反馈</button>
-        <a id="mail" data-en="Email ↗">写邮件 ↗</a>
-        <a id="issue" data-en="GitHub (public) ↗">GitHub 公开反馈 ↗</a>
-      </div>
-      <p data-en="Nothing is submitted here. Paste it into your chat or send it yourself via email or GitHub.">本页不会自动提交。复制后发给邀请你的人，或在邮箱、GitHub 中确认发送。</p>
-    </form>
-  </dialog>
   <div class="toast" role="status" hidden></div>
 </body>
 </html>
